@@ -1,10 +1,28 @@
-import { Bot, Brain, ChevronRight, RefreshCw, Shield, Sparkles, Zap } from "lucide-react";
-import { APDM_CHARACTERISTICS, IMPACT_METRICS } from "../data/content";
-import { APDMWorkflow } from "../components/APDMWorkflow";
-import { AnimatedCounter } from "../components/AnimatedCounter";
+import { ChevronRight, RefreshCw, Shield, Users, Zap } from "lucide-react";
 import { ScrollReveal } from "../components/ScrollReveal";
 
-const icons = [Bot, Brain, Zap, Sparkles, RefreshCw, Shield];
+const operatingModelPillars = [
+  {
+    title: "WHO performs the task",
+    items: ["Human", "AI Agent", "Hybrid"],
+    icon: Users,
+  },
+  {
+    title: "HOW the task is executed",
+    items: ["Automated", "Assisted", "Approval-based"],
+    icon: Zap,
+  },
+  {
+    title: "WHEN work happens",
+    items: ["Sequentially", "In parallel"],
+    icon: RefreshCw,
+  },
+  {
+    title: "HOW execution remains governed",
+    items: ["Reviews", "Auditability", "Human accountability"],
+    icon: Shield,
+  },
+];
 
 export function IntroducingAPDM() {
   const scrollTo = (id: string) => {
@@ -14,51 +32,74 @@ export function IntroducingAPDM() {
   return (
     <section id="apdm" className="section-padding">
       <div className="mx-auto max-w-6xl">
-        {/* 1. APDM Hero */}
+        {/* APDM Hero — strengthened positioning */}
         <ScrollReveal>
           <div className="rounded-3xl border border-primary/10 bg-gradient-to-br from-primary/5 to-accent/5 px-8 py-12 text-center md:px-16 md:py-16 dark:border-primary/20 dark:from-primary/10 dark:to-accent/5">
             <p className="text-sm font-semibold tracking-widest text-primary uppercase">
               Introducing APDM
             </p>
             <h2 className="mt-4 font-heading text-4xl font-bold text-secondary md:text-5xl">
-              The AI Pod Delivery Model
+              The New Operating Model for Work
             </h2>
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-              APDM is an AI-native software delivery model that combines AI Agents,
-              Human Expertise, Continuous Collaboration, and Shared Intelligence.
+              APDM is a reusable operating model for orchestrating work between Humans and AI —
+              structuring how enterprise tasks are planned, executed, reviewed, governed, and
+              delivered.
             </p>
             <button
-              onClick={() => scrollTo("apdm-workflow")}
+              onClick={() => scrollTo("watch-apdm")}
               className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary transition hover:text-primary/80"
             >
-              See the workflow
+              Watch APDM execute
               <ChevronRight size={16} />
             </button>
           </div>
         </ScrollReveal>
 
-        {/* 2. APDM Definition / Explanation */}
+        {/* Operating model pillars */}
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {operatingModelPillars.map((pillar, i) => {
+            const Icon = pillar.icon;
+            return (
+              <ScrollReveal key={pillar.title} delay={i * 0.08} animation="scale">
+                <div className="h-full rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+                  <Icon className="mb-3 text-primary" size={24} />
+                  <h3 className="font-heading text-sm font-bold text-secondary">{pillar.title}</h3>
+                  <ul className="mt-3 space-y-1.5">
+                    {pillar.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+
+        {/* Definition */}
         <div className="mt-14 grid gap-8 lg:grid-cols-2">
           <ScrollReveal animation="slide">
             <div className="rounded-3xl bg-primary p-8 text-white md:p-10">
               <h3 className="font-heading text-2xl font-bold">
                 AI does not replace humans.
               </h3>
-              <p className="mt-4 text-lg text-white/90">
-                AI removes repetitive work.
-              </p>
+              <p className="mt-4 text-lg text-white/90">AI removes repetitive work.</p>
               <div className="mt-8 space-y-4">
-                {["Context", "Creativity", "Judgment", "Accountability"].map(
-                  (trait) => (
-                    <div
-                      key={trait}
-                      className="flex items-center gap-3 rounded-xl bg-white/10 px-5 py-3"
-                    >
-                      <div className="h-2 w-2 rounded-full bg-accent" />
-                      <span className="font-medium">Humans provide: {trait}</span>
-                    </div>
-                  ),
-                )}
+                {["Context", "Creativity", "Judgment", "Accountability"].map((trait) => (
+                  <div
+                    key={trait}
+                    className="flex items-center gap-3 rounded-xl bg-white/10 px-5 py-3"
+                  >
+                    <div className="h-2 w-2 rounded-full bg-accent" />
+                    <span className="font-medium">Humans provide: {trait}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </ScrollReveal>
@@ -66,113 +107,38 @@ export function IntroducingAPDM() {
           <ScrollReveal delay={0.15}>
             <div className="space-y-6">
               <div>
-                <h3 className="font-heading text-xl font-bold text-secondary">
-                  What APDM is
-                </h3>
+                <h3 className="font-heading text-xl font-bold text-secondary">What APDM is</h3>
                 <p className="mt-2 text-gray-600 dark:text-gray-300">
-                  A delivery methodology where AI-augmented pods work with AI that
-                  understands your codebase, architecture, and business rules.
+                  An enterprise operating model that orchestrates Human + AI collaboration across
+                  any domain — not just software delivery.
                 </p>
               </div>
               <div>
-                <h3 className="font-heading text-xl font-bold text-secondary">
-                  Why APDM exists
-                </h3>
+                <h3 className="font-heading text-xl font-bold text-secondary">Why APDM exists</h3>
                 <p className="mt-2 text-gray-600 dark:text-gray-300">
-                  The bottleneck is no longer keystrokes — it&apos;s judgment.
-                  APDM frees humans to focus on what only humans can do.
+                  The bottleneck is no longer keystrokes — it&apos;s judgment and governance.
+                  APDM structures how work flows between humans and AI agents.
                 </p>
               </div>
               <div>
-                <h3 className="font-heading text-xl font-bold text-secondary">
-                  How APDM works
-                </h3>
+                <h3 className="font-heading text-xl font-bold text-secondary">How APDM works</h3>
                 <p className="mt-2 text-gray-600 dark:text-gray-300">
-                  MCP connects AI to GitHub repos, internal data, and knowledge
-                  bases. Pods work as coordinated AI-augmented units — not
-                  individuals with generic assistants.
+                  Plan, orchestrate, execute, review, govern, and deploy — with clear accountability
+                  at every stage of the workflow.
                 </p>
               </div>
             </div>
           </ScrollReveal>
         </div>
 
-        {/* 3. APDM Workflow */}
-        <div className="mt-14">
-          <APDMWorkflow />
-        </div>
-
-        {/* 4. APDM Benefits */}
-        <div className="mt-14">
-          <ScrollReveal>
-            <h3 className="text-center font-heading text-3xl font-bold text-secondary md:text-4xl">
-              How APDM works
-            </h3>
-            <p className="mx-auto mt-4 max-w-2xl text-center text-gray-600 dark:text-gray-300">
-              Six pillars that make AI-native delivery measurable, repeatable, and
-              enterprise-ready.
-            </p>
-          </ScrollReveal>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {APDM_CHARACTERISTICS.map((item, i) => {
-              const Icon = icons[i];
-              return (
-                <ScrollReveal key={item.title} delay={i * 0.07} animation="scale">
-                  <div className="h-full rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
-                    <Icon className="mb-4 text-primary" size={28} />
-                    <h3 className="font-heading text-lg font-bold text-secondary">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-gray-600 dark:text-gray-300">
-                      {item.description}
-                    </p>
-                  </div>
-                </ScrollReveal>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 5. APDM Impact Metrics */}
-        <div className="mt-14">
-          <ScrollReveal>
-            <h3 className="text-center font-heading text-3xl font-bold text-secondary md:text-4xl">
-              APDM impact at a glance
-            </h3>
-            <p className="mx-auto mt-4 max-w-2xl text-center text-gray-600 dark:text-gray-300">
-              Production outcomes from engagements with global enterprises running
-              real workloads at scale.
-            </p>
-          </ScrollReveal>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {IMPACT_METRICS.map((metric, i) => (
-              <ScrollReveal key={metric.label} delay={i * 0.08} animation="scale">
-                <div className="rounded-2xl border border-primary/10 bg-primary/5 p-8 text-center dark:border-primary/20 dark:bg-primary/10">
-                  <p className="font-heading text-4xl font-bold text-primary md:text-5xl">
-                    <AnimatedCounter
-                      value={metric.value}
-                      prefix={metric.prefix ?? ""}
-                      suffix={metric.suffix}
-                      format={metric.format ?? "default"}
-                    />
-                  </p>
-                  <p className="mt-3 text-sm font-medium tracking-wide text-gray-500 uppercase dark:text-gray-400">
-                    {metric.label}
-                  </p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-
-        {/* 6. APDM CTA */}
+        {/* CTA */}
         <ScrollReveal delay={0.1}>
           <div className="mt-14 rounded-3xl bg-gray-900 px-8 py-12 text-center text-white dark:bg-gray-800">
             <h3 className="font-heading text-3xl font-bold md:text-4xl">
-              Ready to transform your delivery model?
+              Ready to transform how your enterprise works?
             </h3>
             <p className="mx-auto mt-4 max-w-xl text-gray-300">
-              Discover how APDM can accelerate delivery and compound intelligence
+              Discover how APDM can orchestrate Human + AI collaboration and compound intelligence
               across your organization.
             </p>
             <button

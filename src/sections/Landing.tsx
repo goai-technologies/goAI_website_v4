@@ -45,7 +45,7 @@ export function Landing() {
 
         <ScrollReveal delay={0.5}>
           <p className="mx-auto mt-8 max-w-2xl font-heading text-xl leading-relaxed text-gray-600 dark:text-gray-300">
-            Powered by Human + AI Collaboration
+            Enterprise Human + AI Orchestration
           </p>
         </ScrollReveal>
 

@@ -107,6 +107,17 @@ button {
   animation: orchestration-pulse 1.5s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-orchestration-pulse,
+  .animate-marquee {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 .section-padding {
   padding-inline: 1.5rem;
   padding-block: 5rem;

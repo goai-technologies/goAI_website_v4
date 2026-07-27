@@ -4,12 +4,18 @@ import { BackToTop } from "./components/BackToTop";
 import { Footer } from "./components/Footer";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { Navbar } from "./components/Navbar";
+import { APDMAcrossIndustries } from "./sections/APDMAcrossIndustries";
+import { APDMPrPilot } from "./sections/APDMPrPilot";
 import { Blogs } from "./sections/Blogs";
 import { Clients } from "./sections/Clients";
 import { Contact } from "./sections/Contact";
+import { EnterpriseExecutionGraph } from "./sections/EnterpriseExecutionGraph";
+import { EnterpriseWorkTimeline } from "./sections/EnterpriseWorkTimeline";
 import { Founders } from "./sections/Founders";
+import { HowAPDMWorks } from "./sections/HowAPDMWorks";
 import { HowDifferent } from "./sections/HowDifferent";
 import { HumanAI } from "./sections/HumanAI";
+import { HumanAIDecisionEngine } from "./sections/HumanAIDecisionEngine";
 import { IntroducingAPDM } from "./sections/IntroducingAPDM";
 import { Landing } from "./sections/Landing";
 import { OriginStory } from "./sections/OriginStory";
@@ -18,6 +24,7 @@ import { RealImpact } from "./sections/RealImpact";
 import { Testimonials } from "./sections/Testimonials";
 import { TheProblem } from "./sections/TheProblem";
 import { TheShift } from "./sections/TheShift";
+import { WatchAPDMExecute } from "./sections/WatchAPDMExecute";
 import { NAV_ITEMS } from "./data/content";
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
@@ -73,6 +80,13 @@ function App() {
           <TheShift />
           <TheProblem />
           <IntroducingAPDM />
+          <WatchAPDMExecute />
+          <HumanAIDecisionEngine />
+          <HowAPDMWorks />
+          <APDMAcrossIndustries />
+          <EnterpriseExecutionGraph />
+          <APDMPrPilot />
+          <EnterpriseWorkTimeline />
           <HumanAI />
           <HowDifferent />
           <RealImpact />
