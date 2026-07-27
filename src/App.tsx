@@ -9,7 +9,6 @@ import { APDMPrPilot } from "./sections/APDMPrPilot";
 import { Blogs } from "./sections/Blogs";
 import { Clients } from "./sections/Clients";
 import { Contact } from "./sections/Contact";
-import { EnterpriseExecutionGraph } from "./sections/EnterpriseExecutionGraph";
 import { EnterpriseWorkTimeline } from "./sections/EnterpriseWorkTimeline";
 import { Founders } from "./sections/Founders";
 import { HowAPDMWorks } from "./sections/HowAPDMWorks";
@@ -24,7 +23,6 @@ import { RealImpact } from "./sections/RealImpact";
 import { Testimonials } from "./sections/Testimonials";
 import { TheProblem } from "./sections/TheProblem";
 import { TheShift } from "./sections/TheShift";
-import { WatchAPDMExecute } from "./sections/WatchAPDMExecute";
 import { NAV_ITEMS } from "./data/content";
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
@@ -80,11 +78,9 @@ function App() {
           <TheShift />
           <TheProblem />
           <IntroducingAPDM />
-          <WatchAPDMExecute />
           <HumanAIDecisionEngine />
           <HowAPDMWorks />
           <APDMAcrossIndustries />
-          <EnterpriseExecutionGraph />
           <APDMPrPilot />
           <EnterpriseWorkTimeline />
           <HumanAI />

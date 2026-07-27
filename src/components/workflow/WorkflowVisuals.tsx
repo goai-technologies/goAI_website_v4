@@ -1,6 +1,5 @@
 import { Check } from "lucide-react";
-import { motion } from "framer-motion";
-import type { StageStatus } from "../../hooks/useWorkflowAnimation";
+import type { StageStatus } from "../../hooks/useSynchronizedDomainWorkflows";
 
 interface StageIndicatorProps {
   label: string;
@@ -56,69 +55,6 @@ export function StageIndicator({
         {isComplete && "✓ "}
         {label}
       </span>
-    </div>
-  );
-}
-
-interface WorkflowTokenProps {
-  stageIndex: number;
-  totalStages: number;
-  isHorizontal?: boolean;
-}
-
-export function WorkflowToken({ stageIndex, totalStages, isHorizontal = true }: WorkflowTokenProps) {
-  const position = totalStages > 1 ? (stageIndex / (totalStages - 1)) * 100 : 0;
-
-  return (
-    <motion.div
-      className="pointer-events-none absolute z-20 h-3 w-3 rounded-full bg-accent shadow-[0_0_12px_4px_rgba(247,209,7,0.45)]"
-      style={
-        isHorizontal
-          ? { left: `${position}%`, top: "50%", transform: "translate(-50%, -50%)" }
-          : { top: `${position}%`, left: "50%", transform: "translate(-50%, -50%)" }
-      }
-      layout
-      transition={{ type: "spring", stiffness: 120, damping: 20 }}
-      aria-hidden="true"
-    />
-  );
-}
-
-interface ProcessingStatusProps {
-  message: string;
-  dotCount: number;
-  isComplete: boolean;
-  completeMessage?: string;
-}
-
-export function ProcessingStatus({
-  message,
-  dotCount,
-  isComplete,
-  completeMessage = "Delivered Successfully",
-}: ProcessingStatusProps) {
-  const dots = ".".repeat(dotCount);
-
-  return (
-    <div
-      className="min-h-[3.5rem] rounded-xl border border-primary/15 bg-white/80 px-5 py-4 backdrop-blur-sm dark:border-primary/25 dark:bg-gray-800/80"
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-    >
-      {isComplete ? (
-        <p className="flex items-center gap-2 font-heading text-sm font-semibold text-primary md:text-base">
-          <Check size={18} className="text-accent" />
-          {completeMessage}
-        </p>
-      ) : (
-        <>
-          <p className="font-heading text-sm font-medium text-secondary md:text-base">{message}</p>
-          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-            Processing{dots}
-          </p>
-        </>
-      )}
     </div>
   );
 }

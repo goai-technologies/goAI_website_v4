@@ -47,10 +47,10 @@ export function IntroducingAPDM() {
               delivered.
             </p>
             <button
-              onClick={() => scrollTo("watch-apdm")}
+              onClick={() => scrollTo("apdm-industries")}
               className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary transition hover:text-primary/80"
             >
-              Watch APDM execute
+              See cross-domain orchestration
               <ChevronRight size={16} />
             </button>
           </div>

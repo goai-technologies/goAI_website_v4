@@ -25,28 +25,6 @@ export type DomainKey = keyof typeof DOMAIN_LABELS;
 
 export const INDUSTRY_PATTERNS: PatternData[] = [
   {
-    id: "small_fix",
-    label: "Small Fix",
-    domains: {
-      softwareDelivery: {
-        workflowId: "bug_fix",
-        steps: ["Triage", "Impact Lite", "Implement", "Tests", "Security Quick", "PR"],
-      },
-      hr: {
-        workflowId: "minor_policy_update",
-        steps: ["Review Existing", "Edit", "Compliance Check", "Publish"],
-      },
-      finance: {
-        workflowId: "invoice_processing",
-        steps: ["Validate", "PO Match", "Journal Entry", "Auto-Approve if below threshold"],
-      },
-      itOperations: {
-        workflowId: "quick_patch",
-        steps: ["Assess", "Patch", "Unit Test", "Deploy to Non-Prod", "Verify"],
-      },
-    },
-  },
-  {
     id: "standard_work",
     label: "Standard Work",
     domains: {
@@ -153,50 +131,6 @@ export const INDUSTRY_PATTERNS: PatternData[] = [
     },
   },
   {
-    id: "maintenance_upgrade",
-    label: "Maintenance Upgrade",
-    domains: {
-      softwareDelivery: {
-        workflowId: "dependency_upgrade",
-        steps: ["SBOM Scan", "CVE Prioritization", "Upgrade Plan", "Test", "PR"],
-      },
-      hr: {
-        workflowId: "benefits_renewal",
-        steps: ["Plan Comparison", "Cost Analysis", "Employee Impact Model", "Communications"],
-      },
-      finance: {
-        workflowId: "system_upgrade",
-        steps: ["Vendor Change Analysis", "Impact", "Approval", "ERP/System Update"],
-      },
-      itOperations: {
-        workflowId: "patching_cycle",
-        steps: ["CVE Scan", "Prioritize by Severity", "Patch", "Regression Verify"],
-      },
-    },
-  },
-  {
-    id: "large_decompose",
-    label: "Large Decompose",
-    domains: {
-      softwareDelivery: {
-        workflowId: "epic_decompose",
-        steps: ["Epic", "Stories", "Child Runs", "PR Pack"],
-      },
-      hr: {
-        workflowId: "org_restructure",
-        steps: ["Design", "Role Mapping", "Impact Analysis", "Communications Plan", "Phased Execution"],
-      },
-      finance: {
-        workflowId: "budget_cycle",
-        steps: ["Departmental Rollup", "Consolidated Model", "Variance Analysis", "Board Pack"],
-      },
-      itOperations: {
-        workflowId: "disaster_recovery",
-        steps: ["RTO/RPO Analysis", "Runbook Generation", "DR Test", "Report"],
-      },
-    },
-  },
-  {
     id: "incident_response",
     label: "Incident Response",
     domains: {
@@ -218,123 +152,7 @@ export const INDUSTRY_PATTERNS: PatternData[] = [
       },
     },
   },
-  {
-    id: "release_process",
-    label: "Release Process",
-    domains: {
-      softwareDelivery: {
-        workflowId: "release_assist",
-        steps: ["Release Notes", "Checklist", "Version Bump PR"],
-      },
-      hr: {
-        workflowId: "policy_release",
-        steps: ["Final Approval", "Publishing", "Employee Notification", "Acknowledgment Tracking"],
-      },
-      finance: {
-        workflowId: "period_close",
-        steps: ["Close Checklist", "Financial Statements", "Attestation", "Regulatory Filing"],
-      },
-      itOperations: {
-        workflowId: "deployment",
-        steps: ["Deploy Checklist", "Phased Rollout", "Monitoring Gates", "Confirm"],
-      },
-    },
-  },
-  {
-    id: "compliance_validate",
-    label: "Compliance Validate",
-    domains: {
-      softwareDelivery: {
-        workflowId: "compliance_validate",
-        steps: ["Scan", "Evidence Pack", "Optional Fixes"],
-      },
-      hr: {
-        workflowId: "hr_compliance_validate",
-        steps: ["Policy Audit", "Gap Remediation", "Attestation"],
-      },
-      finance: {
-        workflowId: "financial_compliance",
-        steps: ["Controls Testing", "SOX Evidence Pack", "Audit Support"],
-      },
-      itOperations: {
-        workflowId: "itil_compliance",
-        steps: ["Process Audit", "Gap Analysis", "Remediation", "Process Sign-Off"],
-      },
-    },
-  },
 ];
-
-export const APDM_EXECUTION_STAGES = [
-  {
-    id: "PLAN",
-    messages: [
-      "Understanding the request...",
-      "Analyzing requirements...",
-      "Preparing execution context...",
-    ],
-  },
-  {
-    id: "ORCHESTRATE",
-    messages: [
-      "Assigning AI agents...",
-      "Identifying human reviewers...",
-      "Sequencing work...",
-      "Finding parallel execution opportunities...",
-    ],
-  },
-  {
-    id: "EXECUTE",
-    messages: [
-      "Running AI-assisted tasks...",
-      "Generating outputs...",
-      "Executing workflow activities...",
-    ],
-  },
-  {
-    id: "REVIEW",
-    messages: [
-      "Human review in progress...",
-      "Validating quality...",
-      "Reviewing outputs...",
-    ],
-  },
-  {
-    id: "GOVERN",
-    messages: [
-      "Running governance checks...",
-      "Security validation...",
-      "Compliance validation...",
-      "Audit trail updated...",
-    ],
-  },
-  {
-    id: "DEPLOY",
-    messages: [
-      "Preparing delivery...",
-      "Publishing output...",
-      "Completing execution...",
-    ],
-  },
-] as const;
-
-export const APDM_ENGINE_STAGES = [
-  "PLAN",
-  "ORCHESTRATE",
-  "EXECUTE",
-  "REVIEW",
-  "GOVERN",
-  "DEPLOY",
-] as const;
-
-export const EXECUTION_GRAPH_NODES = [
-  { id: "human", label: "Human", type: "Human" as const },
-  { id: "agent", label: "AI Agent", type: "Agent" as const },
-  { id: "process", label: "Process", type: "Process" as const },
-  { id: "tool", label: "Tool", type: "Tool" as const },
-  { id: "data", label: "Data", type: "Data" as const },
-  { id: "project", label: "Project", type: "Project" as const },
-  { id: "outcome", label: "Outcome", type: "Outcome" as const },
-] as const;
 
 export const ENTERPRISE_TIMELINE = [
   { id: "erp", label: "ERP", description: "Centralized enterprise resource planning" },

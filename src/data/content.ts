@@ -15,13 +15,6 @@ export const NAV_JOURNEY_ITEMS = [
   { id: "shift", label: "The Shift" },
   { id: "problem", label: "The Problem" },
   { id: "apdm", label: "APDM" },
-  { id: "watch-apdm", label: "Watch APDM" },
-  { id: "decision-engine", label: "Decision Engine" },
-  { id: "how-apdm-works", label: "How APDM Works" },
-  { id: "apdm-industries", label: "Industries" },
-  { id: "execution-graph", label: "Execution Graph" },
-  { id: "apdm-prpilot", label: "APDM + PRPilot" },
-  { id: "enterprise-timeline", label: "Enterprise Evolution" },
   { id: "human-ai", label: "Human + AI" },
   { id: "different", label: "How We're Different" },
   { id: "impact", label: "Real Impact" },
@@ -106,6 +99,25 @@ export const PROBLEM_TOPICS = [
   },
 ] as const;
 
+export const FOOTER_SITEMAP_GROUPS = [
+  {
+    heading: "THE JOURNEY",
+    items: [...NAV_JOURNEY_ITEMS],
+  },
+  {
+    heading: "EXPLORE",
+    items: [...NAV_EXPLORE_ITEMS],
+  },
+  {
+    heading: "CONNECT",
+    items: [
+      { id: "contact", label: "Contact" },
+      { id: "contact", label: "Talk To Us" },
+    ],
+  },
+] as const;
+
+/** @deprecated Use FOOTER_SITEMAP_GROUPS */
 export const FOOTER_SITEMAP_LINKS = [
   ...NAV_JOURNEY_ITEMS,
   ...NAV_EXPLORE_ITEMS,
