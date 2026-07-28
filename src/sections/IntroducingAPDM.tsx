@@ -1,4 +1,5 @@
 import { ChevronRight, RefreshCw, Shield, Users, Zap } from "lucide-react";
+import { APDMWorkflow } from "../components/APDMWorkflow";
 import { ScrollReveal } from "../components/ScrollReveal";
 
 const operatingModelPillars = [
@@ -46,9 +47,19 @@ export function IntroducingAPDM() {
               structuring how enterprise tasks are planned, executed, reviewed, governed, and
               delivered.
             </p>
+          </div>
+        </ScrollReveal>
+
+        {/* APDM Workflow — lifecycle flowchart */}
+        <div className="mt-14">
+          <APDMWorkflow />
+        </div>
+
+        <ScrollReveal delay={0.05}>
+          <div className="mt-8 text-center">
             <button
               onClick={() => scrollTo("apdm-industries")}
-              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary transition hover:text-primary/80"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition hover:text-primary/80"
             >
               See cross-domain orchestration
               <ChevronRight size={16} />

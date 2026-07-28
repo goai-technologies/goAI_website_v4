@@ -58,36 +58,3 @@ export function StageIndicator({
     </div>
   );
 }
-
-interface APDMEngineBarProps {
-  compact?: boolean;
-}
-
-export function APDMEngineBar({ compact = false }: APDMEngineBarProps) {
-  const stages = ["PLAN", "ORCHESTRATE", "EXECUTE", "REVIEW", "GOVERN", "DEPLOY"];
-
-  return (
-    <div
-      className={`rounded-xl border border-primary/10 bg-primary/5 px-4 py-3 dark:border-primary/20 dark:bg-primary/10 ${
-        compact ? "text-[10px]" : "text-xs"
-      }`}
-      aria-label="Common APDM orchestration engine"
-    >
-      <p className="mb-2 text-center font-heading font-semibold tracking-wide text-primary uppercase">
-        APDM Engine
-      </p>
-      <div className="flex flex-wrap items-center justify-center gap-1">
-        {stages.map((stage, i) => (
-          <span key={stage} className="flex items-center gap-1">
-            <span className="font-heading font-bold text-primary/80">{stage}</span>
-            {i < stages.length - 1 && (
-              <span className="text-accent" aria-hidden="true">
-                →
-              </span>
-            )}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}

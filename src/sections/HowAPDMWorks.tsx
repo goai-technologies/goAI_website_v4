@@ -1,11 +1,24 @@
 import { Bot, Brain, RefreshCw, Shield, Sparkles, Zap } from "lucide-react";
 import { APDM_CHARACTERISTICS, IMPACT_METRICS } from "../data/content";
 import { AnimatedCounter } from "../components/AnimatedCounter";
+import { HorizontalRevealPanel } from "../components/interaction/HorizontalRevealPanel";
 import { ScrollReveal } from "../components/ScrollReveal";
+import { useCardReveal } from "../hooks/useCardReveal";
 
 const icons = [Bot, Brain, Zap, Sparkles, RefreshCw, Shield];
 
 export function HowAPDMWorks() {
+  const {
+    expanded,
+    reducedMotion,
+    handleMouseEnter,
+    handleMouseLeave,
+    handleClick,
+    handleKeyDown,
+    handleFocus,
+    handleBlur,
+  } = useCardReveal();
+
   return (
     <section id="how-apdm-works" className="section-padding bg-surface">
       <div className="mx-auto max-w-6xl">
@@ -25,12 +38,40 @@ export function HowAPDMWorks() {
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {APDM_CHARACTERISTICS.map((item, i) => {
             const Icon = icons[i];
+            const isOpen = expanded === i;
+
             return (
               <ScrollReveal key={item.title} delay={i * 0.07} animation="scale">
-                <div className="h-full rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
-                  <Icon className="mb-4 text-primary" size={28} />
-                  <h3 className="font-heading text-lg font-bold text-secondary">{item.title}</h3>
-                  <p className="mt-2 text-gray-600 dark:text-gray-300">{item.description}</p>
+                <div
+                  className={`h-full overflow-hidden rounded-2xl border bg-white shadow-sm transition-colors duration-300 dark:bg-gray-800 ${
+                    isOpen
+                      ? "border-primary/30 shadow-md dark:border-accent/30"
+                      : "border-gray-100 hover:shadow-md dark:border-gray-700"
+                  }`}
+                  onMouseEnter={() => handleMouseEnter(i)}
+                  onMouseLeave={() => handleMouseLeave(i)}
+                >
+                  <button
+                    type="button"
+                    id={`apdm-topic-trigger-${i}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`apdm-topic-panel-${i}`}
+                    onClick={() => handleClick(i)}
+                    onKeyDown={(e) => handleKeyDown(e, i)}
+                    onFocus={() => handleFocus(i)}
+                    onBlur={(e) => handleBlur(i, e)}
+                    className="flex h-full w-full flex-col items-start p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
+                  >
+                    <Icon className="mb-4 shrink-0 text-primary" size={28} />
+                    <div id={`apdm-topic-panel-${i}`} className="w-full">
+                      <HorizontalRevealPanel
+                        isOpen={isOpen}
+                        reducedMotion={reducedMotion}
+                        heading={item.title}
+                        description={item.description}
+                      />
+                    </div>
+                  </button>
                 </div>
               </ScrollReveal>
             );
