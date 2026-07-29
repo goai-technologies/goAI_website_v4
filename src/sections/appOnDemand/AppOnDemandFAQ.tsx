@@ -1,11 +1,26 @@
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { APP_ON_DEMAND_FAQ } from "../../data/appOnDemand";
 import { ScrollReveal } from "../../components/ScrollReveal";
 
 export function AppOnDemandFAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const openItemRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (openIndex === null) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (openItemRef.current?.contains(target)) return;
+      setOpenIndex(null);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [openIndex]);
 
   return (
     <section className="section-padding">
@@ -23,7 +38,12 @@ export function AppOnDemandFAQ() {
             const isOpen = openIndex === i;
             return (
               <ScrollReveal key={item.question} delay={i * 0.04}>
-                <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-700 dark:bg-gray-800">
+                <div
+                  ref={(node) => {
+                    if (isOpen) openItemRef.current = node;
+                  }}
+                  className="overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-700 dark:bg-gray-800"
+                >
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : i)}
