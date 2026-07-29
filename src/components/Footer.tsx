@@ -1,4 +1,6 @@
+import { useLocation, useNavigate } from "react-router-dom";
 import { BRAND, FOOTER_SITEMAP_GROUPS } from "../data/content";
+import { APP_ON_DEMAND_ID, APP_ON_DEMAND_PATH, homeSectionHref } from "../lib/navigation";
 import { GoAILogo } from "./GoAILogo";
 
 interface FooterProps {
@@ -7,6 +9,22 @@ interface FooterProps {
 }
 
 export function Footer({ activeSection, onNavigate }: FooterProps) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
+
+  const handleNavigate = (id: string) => {
+    if (id === APP_ON_DEMAND_ID) {
+      navigate(APP_ON_DEMAND_PATH);
+      return;
+    }
+    if (!isHome) {
+      navigate(homeSectionHref(id));
+      return;
+    }
+    onNavigate(id);
+  };
+
   return (
     <footer className="border-t border-gray-100 bg-gray-900 px-6 py-8 text-gray-400 dark:border-gray-800 dark:bg-gray-950">
       <div className="mx-auto max-w-6xl">
@@ -18,7 +36,7 @@ export function Footer({ activeSection, onNavigate }: FooterProps) {
 
           <nav
             aria-label="Sitemap"
-            className="grid w-full grid-cols-1 gap-8 sm:grid-cols-3 lg:w-auto lg:gap-10"
+            className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:w-auto lg:grid-cols-4 lg:gap-10"
           >
             {FOOTER_SITEMAP_GROUPS.map((group) => (
               <div key={group.heading} className="flex flex-col">
@@ -32,7 +50,7 @@ export function Footer({ activeSection, onNavigate }: FooterProps) {
                       <li key={`${group.heading}-${item.id}-${item.label}-${i}`}>
                         <button
                           type="button"
-                          onClick={() => onNavigate(item.id)}
+                          onClick={() => handleNavigate(item.id)}
                           className={`rounded-md py-0.5 text-sm transition-colors duration-200 ${
                             isActive
                               ? "text-accent"

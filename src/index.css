@@ -2,17 +2,9 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@font-face {
-  font-family: "Mufflu";
-  src: url("/fonts/mufflu.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 @theme {
-  --font-heading: "Mufflu", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Manrope", sans-serif;
   --color-primary: #365f9a;
   --color-secondary: #111827;
   --color-accent: #f7d107;
@@ -51,9 +43,13 @@ body {
 body {
   margin: 0;
   font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
   color: var(--color-secondary);
   background: var(--color-background);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -61,11 +57,62 @@ h2,
 h3,
 h4,
 h5,
-h6,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+
+.font-heading {
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+p.font-heading {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+
 header nav,
 header nav button,
+header nav a {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
 button {
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+footer {
+  font-family: var(--font-body);
+}
+
+footer h3,
+footer h3.font-heading {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+}
+
+.text-sm.font-semibold.tracking-widest.uppercase {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
 }
 
 ::selection {

@@ -99,6 +99,11 @@ export const PROBLEM_TOPICS = [
   },
 ] as const;
 
+export const NAV_APP_ON_DEMAND = {
+  id: "app-on-demand",
+  label: "App on Demand",
+} as const;
+
 export const FOOTER_SITEMAP_GROUPS = [
   {
     heading: "THE JOURNEY",
@@ -107,6 +112,10 @@ export const FOOTER_SITEMAP_GROUPS = [
   {
     heading: "EXPLORE",
     items: [...NAV_EXPLORE_ITEMS],
+  },
+  {
+    heading: "SOLUTIONS",
+    items: [NAV_APP_ON_DEMAND],
   },
   {
     heading: "CONNECT",

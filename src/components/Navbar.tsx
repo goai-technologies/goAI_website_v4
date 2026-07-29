@@ -1,7 +1,13 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { NAV_DROPDOWNS } from "../data/content";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { NAV_APP_ON_DEMAND, NAV_DROPDOWNS } from "../data/content";
+import {
+  APP_ON_DEMAND_ID,
+  APP_ON_DEMAND_PATH,
+  homeSectionHref,
+} from "../lib/navigation";
 import { GoAILogo } from "./GoAILogo";
 import { NavDropdownDesktop, NavDropdownMobile } from "./NavDropdown";
 import { ThemeToggle } from "./ThemeToggle";
@@ -14,6 +20,12 @@ export function Navbar({ activeSection }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileDropdown, setMobileDropdown] = useState<string | null>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
+  const appOnDemandActive =
+    location.pathname === APP_ON_DEMAND_PATH || activeSection === APP_ON_DEMAND_ID;
+  const contactActive = !appOnDemandActive && activeSection === "contact";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -27,11 +39,36 @@ export function Navbar({ activeSection }: NavbarProps) {
     setMobileDropdown(null);
   };
 
+  const navigateToSection = (id: string) => {
+    if (isHome) {
+      scrollTo(id);
+      return;
+    }
+    navigate(homeSectionHref(id));
+    setMobileOpen(false);
+    setMobileDropdown(null);
+  };
+
+  const goHome = () => {
+    if (isHome) {
+      scrollTo("landing");
+      return;
+    }
+    navigate("/");
+    setMobileOpen(false);
+    setMobileDropdown(null);
+  };
+
   const toggleMobileDropdown = (label: string) => {
     setMobileDropdown((prev) => (prev === label ? null : label));
   };
 
-  const contactActive = activeSection === "contact";
+  const navLinkClass = (active: boolean) =>
+    `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+      active
+        ? "bg-primary/10 text-primary"
+        : "text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-accent"
+    }`;
 
   return (
     <header
@@ -43,7 +80,7 @@ export function Navbar({ activeSection }: NavbarProps) {
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
         <button
-          onClick={() => scrollTo("landing")}
+          onClick={goHome}
           className="flex shrink-0 items-center"
           aria-label="goAI — Home"
         >
@@ -56,17 +93,16 @@ export function Navbar({ activeSection }: NavbarProps) {
               key={dropdown.label}
               label={dropdown.label}
               items={dropdown.items}
-              activeSection={activeSection}
-              onNavigate={scrollTo}
+              activeSection={appOnDemandActive ? "" : activeSection}
+              onNavigate={navigateToSection}
             />
           ))}
+          <Link to={APP_ON_DEMAND_PATH} className={navLinkClass(appOnDemandActive)}>
+            {NAV_APP_ON_DEMAND.label}
+          </Link>
           <button
-            onClick={() => scrollTo("contact")}
-            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-              contactActive
-                ? "bg-primary/10 text-primary"
-                : "text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-accent"
-            }`}
+            onClick={() => navigateToSection("contact")}
+            className={navLinkClass(contactActive)}
           >
             Contact
           </button>
@@ -75,7 +111,7 @@ export function Navbar({ activeSection }: NavbarProps) {
         <div className="hidden items-center gap-3 lg:flex">
           <ThemeToggle />
           <button
-            onClick={() => scrollTo("contact")}
+            onClick={() => navigateToSection("contact")}
             className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary/90 hover:shadow-md hover:shadow-primary/20"
           >
             Talk To Us
@@ -108,14 +144,25 @@ export function Navbar({ activeSection }: NavbarProps) {
                   key={dropdown.label}
                   label={dropdown.label}
                   items={dropdown.items}
-                  activeSection={activeSection}
-                  onNavigate={scrollTo}
+                  activeSection={appOnDemandActive ? "" : activeSection}
+                  onNavigate={navigateToSection}
                   isOpen={mobileDropdown === dropdown.label}
                   onToggle={() => toggleMobileDropdown(dropdown.label)}
                 />
               ))}
+              <Link
+                to={APP_ON_DEMAND_PATH}
+                onClick={() => setMobileOpen(false)}
+                className={`rounded-lg px-4 py-3 text-left text-sm font-medium ${
+                  appOnDemandActive
+                    ? "bg-primary/10 text-primary"
+                    : "text-gray-700 dark:text-gray-300"
+                }`}
+              >
+                {NAV_APP_ON_DEMAND.label}
+              </Link>
               <button
-                onClick={() => scrollTo("contact")}
+                onClick={() => navigateToSection("contact")}
                 className={`rounded-lg px-4 py-3 text-left text-sm font-medium ${
                   contactActive
                     ? "bg-primary/10 text-primary"
@@ -125,7 +172,7 @@ export function Navbar({ activeSection }: NavbarProps) {
                 Contact
               </button>
               <button
-                onClick={() => scrollTo("contact")}
+                onClick={() => navigateToSection("contact")}
                 className="mt-1 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white"
               >
                 Talk To Us
