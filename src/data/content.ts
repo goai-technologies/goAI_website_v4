@@ -41,6 +41,7 @@ export const HOME_SECTION_IDS = [
   "problem",
   "platform",
   "how-it-works",
+  "apdm-industries",
   "enterprise",
   "value",
   "testimonials",

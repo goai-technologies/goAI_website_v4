@@ -1,13 +1,13 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   DOMAIN_LABELS,
   INDUSTRY_PATTERNS,
   type DomainKey,
 } from "../data/industryWorkflows";
+import { useDocumentVisible } from "../hooks/useDocumentVisible";
 import { useInViewPause } from "../hooks/useInViewPause";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useSynchronizedDomainWorkflows } from "../hooks/useSynchronizedDomainWorkflows";
-import { ReplaySimulationButton } from "../components/ReplaySimulationButton";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { StageIndicator } from "../components/workflow/WorkflowVisuals";
 
@@ -51,9 +51,11 @@ function DomainWorkflowPanel({
 
 export function APDMAcrossIndustries() {
   const [selectedPattern, setSelectedPattern] = useState(INDUSTRY_PATTERNS[0].id);
-  const [replayKey, setReplayKey] = useState(0);
   const { ref, isInView } = useInViewPause<HTMLElement>(0.15);
+  const documentVisible = useDocumentVisible();
   const reducedMotion = useReducedMotion();
+
+  const simulationActive = isInView && documentVisible && !reducedMotion;
 
   const pattern = INDUSTRY_PATTERNS.find((p) => p.id === selectedPattern) ?? INDUSTRY_PATTERNS[0];
 
@@ -65,17 +67,14 @@ export function APDMAcrossIndustries() {
     [pattern],
   );
 
-  const { statusesByDomain } = useSynchronizedDomainWorkflows({
+  const { statusesByDomain, cycleKey } = useSynchronizedDomainWorkflows({
     domainSteps,
-    enabled: isInView,
+    enabled: simulationActive,
     reducedMotion,
     totalDuration: 6000,
-    runKey: `${selectedPattern}-${replayKey}`,
+    runKey: selectedPattern,
+    loop: true,
   });
-
-  const handleReplay = useCallback(() => {
-    setReplayKey((k) => k + 1);
-  }, []);
 
   const handlePatternKey = (id: string, e: React.KeyboardEvent) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -109,30 +108,27 @@ export function APDMAcrossIndustries() {
         </ScrollReveal>
 
         <ScrollReveal delay={0.1}>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <div
-              className="flex flex-wrap justify-center gap-2"
-              role="tablist"
-              aria-label="Work pattern categories"
-            >
-              {INDUSTRY_PATTERNS.map((p) => (
-                <button
-                  key={p.id}
-                  role="tab"
-                  aria-selected={selectedPattern === p.id}
-                  onClick={() => setSelectedPattern(p.id)}
-                  onKeyDown={(e) => handlePatternKey(p.id, e)}
-                  className={`rounded-xl border px-4 py-2.5 text-left transition focus:ring-2 focus:ring-primary/40 focus:outline-none ${
-                    selectedPattern === p.id
-                      ? "border-primary bg-primary/10 text-primary dark:bg-primary/20"
-                      : "border-gray-200 bg-white text-gray-600 hover:border-primary/30 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
-                  }`}
-                >
-                  <span className="block font-heading text-sm font-bold">{p.label}</span>
-                </button>
-              ))}
-            </div>
-            <ReplaySimulationButton onReplay={handleReplay} />
+          <div
+            className="mt-10 flex flex-wrap justify-center gap-2"
+            role="tablist"
+            aria-label="Work pattern categories"
+          >
+            {INDUSTRY_PATTERNS.map((p) => (
+              <button
+                key={p.id}
+                role="tab"
+                aria-selected={selectedPattern === p.id}
+                onClick={() => setSelectedPattern(p.id)}
+                onKeyDown={(e) => handlePatternKey(p.id, e)}
+                className={`rounded-xl border px-4 py-2.5 text-left transition focus:ring-2 focus:ring-primary/40 focus:outline-none ${
+                  selectedPattern === p.id
+                    ? "border-primary bg-primary/10 text-primary dark:bg-primary/20"
+                    : "border-gray-200 bg-white text-gray-600 hover:border-primary/30 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                }`}
+              >
+                <span className="block font-heading text-sm font-bold">{p.label}</span>
+              </button>
+            ))}
           </div>
         </ScrollReveal>
 
@@ -145,7 +141,7 @@ export function APDMAcrossIndustries() {
               const domainWorkflow = pattern.domains[key];
               return (
                 <div
-                  key={`${selectedPattern}-${replayKey}-${key}`}
+                  key={`${selectedPattern}-${cycleKey}-${key}`}
                   className="w-[min(85vw,280px)] shrink-0 snap-center md:w-auto md:min-w-0"
                 >
                   <DomainWorkflowPanel

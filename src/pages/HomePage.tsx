@@ -3,6 +3,7 @@ import { AINetworkBackground } from "../components/AINetworkBackground";
 import { BackToTop } from "../components/BackToTop";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
+import { APDMAcrossIndustries } from "../sections/APDMAcrossIndustries";
 import { Blogs } from "../sections/Blogs";
 import { Founders } from "../sections/Founders";
 import { OriginStory } from "../sections/OriginStory";
@@ -83,6 +84,7 @@ export function HomePage() {
         <TheProblem />
         <PlatformV2 />
         <HowItWorksV2 />
+        <APDMAcrossIndustries />
         <EnterpriseReadyV2 />
         <ValueV2 />
         <TestimonialsV2 />
