@@ -3,31 +3,26 @@ import { AINetworkBackground } from "../components/AINetworkBackground";
 import { BackToTop } from "../components/BackToTop";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
-import { APDMAcrossIndustries } from "../sections/APDMAcrossIndustries";
-import { APDMPrPilot } from "../sections/APDMPrPilot";
 import { Blogs } from "../sections/Blogs";
-import { Clients } from "../sections/Clients";
-import { Contact } from "../sections/Contact";
-import { EnterpriseWorkTimeline } from "../sections/EnterpriseWorkTimeline";
 import { Founders } from "../sections/Founders";
-import { HowAPDMWorks } from "../sections/HowAPDMWorks";
-import { HowDifferent } from "../sections/HowDifferent";
-import { HumanAI } from "../sections/HumanAI";
-import { HumanAIDecisionEngine } from "../sections/HumanAIDecisionEngine";
-import { IntroducingAPDM } from "../sections/IntroducingAPDM";
-import { Landing } from "../sections/Landing";
 import { OriginStory } from "../sections/OriginStory";
-import { Projects } from "../sections/Projects";
-import { RealImpact } from "../sections/RealImpact";
-import { Testimonials } from "../sections/Testimonials";
 import { TheProblem } from "../sections/TheProblem";
-import { TheShift } from "../sections/TheShift";
+import { AudienceV2 } from "../sections/home/AudienceV2";
+import { HeroV2 } from "../sections/home/HeroV2";
+import {
+  EnterpriseReadyV2,
+  HowItWorksV2,
+  PlatformV2,
+} from "../sections/home/PlatformSections";
+import { StartPilotV2 } from "../sections/home/StartPilotV2";
+import { TestimonialsV2 } from "../sections/home/TestimonialsV2";
+import { ValueV2 } from "../sections/home/ValueV2";
 import { HOME_META } from "../lib/navigation";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { NAV_ITEMS } from "../data/content";
+import { HOME_SECTION_IDS } from "../data/content";
 import { useLocation } from "react-router-dom";
 
-const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
+const SECTION_IDS = HOME_SECTION_IDS;
 
 export function HomePage() {
   const [activeSection, setActiveSection] = useState("landing");
@@ -83,25 +78,18 @@ export function HomePage() {
       <AINetworkBackground />
       <Navbar activeSection={activeSection} />
       <main className="relative z-10">
-        <Landing />
-        <TheShift />
+        <HeroV2 />
+        <AudienceV2 />
         <TheProblem />
-        <IntroducingAPDM />
-        <HumanAIDecisionEngine />
-        <HowAPDMWorks />
-        <APDMAcrossIndustries />
-        <APDMPrPilot />
-        <EnterpriseWorkTimeline />
-        <HumanAI />
-        <HowDifferent />
-        <RealImpact />
-        <Projects />
-        <Clients />
-        <Testimonials />
+        <PlatformV2 />
+        <HowItWorksV2 />
+        <EnterpriseReadyV2 />
+        <ValueV2 />
+        <TestimonialsV2 />
+        <Blogs />
+        <StartPilotV2 />
         <Founders />
         <OriginStory />
-        <Blogs />
-        <Contact />
       </main>
       <Footer activeSection={activeSection} onNavigate={scrollTo} />
       <BackToTop visible={showBackToTop} />

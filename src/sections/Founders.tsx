@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Trophy } from "lucide-react";
 import { FOUNDERS } from "../data/content";
 import { LinkedInIcon } from "../components/SocialIcons";
 import { ScrollReveal } from "../components/ScrollReveal";
@@ -64,6 +64,27 @@ export function Founders() {
             </ScrollReveal>
           ))}
         </div>
+
+        <ScrollReveal delay={0.15}>
+          <div
+            className="mt-10 flex items-start gap-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800 md:p-8"
+          >
+            <Trophy
+              className="mt-0.5 shrink-0 text-primary dark:text-accent"
+              size={32}
+              aria-hidden="true"
+            />
+            <div>
+              <p className="font-heading text-base font-bold text-secondary md:text-lg">
+                Google Agentic AI Hackathon — 1st Place, 57,000+ global entries
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                Serial founders with two prior enterprise SaaS exits. Bootstrapped to production
+                revenue without outside capital.
+              </p>
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

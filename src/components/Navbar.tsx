@@ -2,7 +2,11 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { NAV_APP_ON_DEMAND, NAV_DROPDOWNS } from "../data/content";
+import {
+  NAV_APP_ON_DEMAND,
+  NAV_DROPDOWNS,
+  NAV_MAIN_ITEMS,
+} from "../data/content";
 import {
   APP_ON_DEMAND_ID,
   APP_ON_DEMAND_PATH,
@@ -25,7 +29,6 @@ export function Navbar({ activeSection }: NavbarProps) {
   const isHome = location.pathname === "/";
   const appOnDemandActive =
     location.pathname === APP_ON_DEMAND_PATH || activeSection === APP_ON_DEMAND_ID;
-  const contactActive = !appOnDemandActive && activeSection === "contact";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -87,7 +90,17 @@ export function Navbar({ activeSection }: NavbarProps) {
           <GoAILogo />
         </button>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-0.5 lg:flex">
+          {NAV_MAIN_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => navigateToSection(item.id)}
+              className={navLinkClass(!appOnDemandActive && activeSection === item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
           {NAV_DROPDOWNS.map((dropdown) => (
             <NavDropdownDesktop
               key={dropdown.label}
@@ -100,21 +113,15 @@ export function Navbar({ activeSection }: NavbarProps) {
           <Link to={APP_ON_DEMAND_PATH} className={navLinkClass(appOnDemandActive)}>
             {NAV_APP_ON_DEMAND.label}
           </Link>
-          <button
-            onClick={() => navigateToSection("contact")}
-            className={navLinkClass(contactActive)}
-          >
-            Contact
-          </button>
         </div>
 
         <div className="hidden items-center gap-3 lg:flex">
           <ThemeToggle />
           <button
-            onClick={() => navigateToSection("contact")}
+            onClick={() => navigateToSection("pilot")}
             className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary/90 hover:shadow-md hover:shadow-primary/20"
           >
-            Talk To Us
+            Start a Pilot
           </button>
         </div>
 
@@ -139,6 +146,20 @@ export function Navbar({ activeSection }: NavbarProps) {
             className="overflow-hidden border-t border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900 lg:hidden"
           >
             <div className="flex flex-col gap-2 px-6 py-4">
+              {NAV_MAIN_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => navigateToSection(item.id)}
+                  className={`rounded-lg px-4 py-3 text-left text-sm font-medium ${
+                    !appOnDemandActive && activeSection === item.id
+                      ? "bg-primary/10 text-primary"
+                      : "text-gray-700 dark:text-gray-300"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
               {NAV_DROPDOWNS.map((dropdown) => (
                 <NavDropdownMobile
                   key={dropdown.label}
@@ -162,20 +183,10 @@ export function Navbar({ activeSection }: NavbarProps) {
                 {NAV_APP_ON_DEMAND.label}
               </Link>
               <button
-                onClick={() => navigateToSection("contact")}
-                className={`rounded-lg px-4 py-3 text-left text-sm font-medium ${
-                  contactActive
-                    ? "bg-primary/10 text-primary"
-                    : "text-gray-700 dark:text-gray-300"
-                }`}
-              >
-                Contact
-              </button>
-              <button
-                onClick={() => navigateToSection("contact")}
+                onClick={() => navigateToSection("pilot")}
                 className="mt-1 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white"
               >
-                Talk To Us
+                Start a Pilot
               </button>
             </div>
           </motion.div>

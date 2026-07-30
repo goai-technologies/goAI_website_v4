@@ -10,6 +10,47 @@ export const BRAND = {
   locations: ["Tampa Metro, Florida", "Bengaluru", "Australia"],
 } as const;
 
+export const NAV_MAIN_ITEMS = [
+  { id: "audience", label: "Who It's For" },
+  { id: "platform", label: "Platform" },
+  { id: "how-it-works", label: "How It Works" },
+  { id: "enterprise", label: "Enterprise" },
+  { id: "value", label: "Value" },
+] as const;
+
+export const NAV_COMPANY_ITEMS = [
+  { id: "blogs", label: "Blogs" },
+  { id: "founders", label: "Leadership" },
+  { id: "origin", label: "Origin Story" },
+] as const;
+
+export const NAV_DROPDOWNS = [
+  { label: "Company", items: NAV_COMPANY_ITEMS },
+] as const;
+
+export const NAV_ITEMS = [
+  { id: "landing", label: "Home" },
+  ...NAV_MAIN_ITEMS,
+  ...NAV_COMPANY_ITEMS,
+  { id: "pilot", label: "Start a Pilot" },
+] as const;
+
+export const HOME_SECTION_IDS = [
+  "landing",
+  "audience",
+  "problem",
+  "platform",
+  "how-it-works",
+  "enterprise",
+  "value",
+  "testimonials",
+  "blogs",
+  "pilot",
+  "founders",
+  "origin",
+] as const;
+
+/** @deprecated Legacy journey nav — kept for reference, not used on homepage */
 export const NAV_JOURNEY_ITEMS = [
   { id: "landing", label: "Home" },
   { id: "shift", label: "The Shift" },
@@ -20,23 +61,13 @@ export const NAV_JOURNEY_ITEMS = [
   { id: "impact", label: "Real Impact" },
 ] as const;
 
+/** @deprecated Legacy explore nav */
 export const NAV_EXPLORE_ITEMS = [
   { id: "projects", label: "Projects" },
   { id: "clients", label: "Clients" },
   { id: "founders", label: "Leadership" },
   { id: "origin", label: "Our Story" },
   { id: "blogs", label: "Blogs" },
-] as const;
-
-export const NAV_DROPDOWNS = [
-  { label: "The Journey", items: NAV_JOURNEY_ITEMS },
-  { label: "Explore", items: NAV_EXPLORE_ITEMS },
-] as const;
-
-export const NAV_ITEMS = [
-  ...NAV_JOURNEY_ITEMS,
-  ...NAV_EXPLORE_ITEMS,
-  { id: "contact", label: "Contact" },
 ] as const;
 
 export const APDM_WORKFLOW = [
@@ -106,12 +137,18 @@ export const NAV_APP_ON_DEMAND = {
 
 export const FOOTER_SITEMAP_GROUPS = [
   {
-    heading: "THE JOURNEY",
-    items: [...NAV_JOURNEY_ITEMS],
+    heading: "PLATFORM",
+    items: [
+      { id: "audience", label: "Who It's For" },
+      { id: "platform", label: "Platform" },
+      { id: "how-it-works", label: "How It Works" },
+      { id: "enterprise", label: "Enterprise" },
+      { id: "value", label: "Value" },
+    ],
   },
   {
-    heading: "EXPLORE",
-    items: [...NAV_EXPLORE_ITEMS],
+    heading: "COMPANY",
+    items: [...NAV_COMPANY_ITEMS],
   },
   {
     heading: "SOLUTIONS",
@@ -120,8 +157,8 @@ export const FOOTER_SITEMAP_GROUPS = [
   {
     heading: "CONNECT",
     items: [
-      { id: "contact", label: "Contact" },
-      { id: "contact", label: "Talk To Us" },
+      { id: "pilot", label: "Start a Pilot" },
+      { id: "pilot", label: "Talk To Us" },
     ],
   },
 ] as const;

@@ -7,6 +7,7 @@ interface HorizontalRevealPanelProps {
   description: string;
   headingClassName?: string;
   descriptionClassName?: string;
+  viewportClassName?: string;
 }
 
 const EASE = [0.4, 0, 0.2, 1] as const;
@@ -18,12 +19,14 @@ export function HorizontalRevealPanel({
   description,
   headingClassName = "font-heading text-lg font-bold text-secondary",
   descriptionClassName = "text-sm leading-relaxed text-gray-600 dark:text-gray-300",
+  viewportClassName = "min-h-[4.5rem]",
 }: HorizontalRevealPanelProps) {
   const duration = reducedMotion ? 0.15 : 0.4;
+  const viewportClasses = `relative overflow-hidden ${viewportClassName}`;
 
   if (reducedMotion) {
     return (
-      <div className="relative min-h-[4.5rem] overflow-hidden">
+      <div className={viewportClasses}>
         <motion.div
           animate={{ opacity: isOpen ? 0 : 1 }}
           transition={{ duration, ease: "easeInOut" }}
@@ -45,7 +48,7 @@ export function HorizontalRevealPanel({
   }
 
   return (
-    <div className="relative min-h-[4.5rem] overflow-hidden">
+    <div className={viewportClasses}>
       <motion.div
         className="absolute inset-x-0 top-0 will-change-transform"
         animate={{ x: isOpen ? "-110%" : "0%" }}
