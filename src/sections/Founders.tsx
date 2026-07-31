@@ -3,6 +3,12 @@ import { FOUNDERS } from "../data/content";
 import { LinkedInIcon } from "../components/SocialIcons";
 import { ScrollReveal } from "../components/ScrollReveal";
 
+const LEADERSHIP_ACHIEVEMENTS = [
+  "Google Agentic AI Hackathon 2025 — 1st Place, 57,000+ global entries",
+  "STARTUP WORLD-CUP 2026 TOP 10",
+  "LOWE'S Connect 2026 event invitee",
+] as const;
+
 export function Founders() {
   return (
     <section id="founders" className="section-padding bg-surface">
@@ -66,24 +72,27 @@ export function Founders() {
         </div>
 
         <ScrollReveal delay={0.15}>
-          <div
-            className="mt-10 flex items-start gap-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800 md:p-8"
-          >
-            <Trophy
-              className="mt-0.5 shrink-0 text-primary dark:text-accent"
-              size={32}
-              aria-hidden="true"
-            />
-            <div>
-              <p className="font-heading text-base font-bold text-secondary md:text-lg">
-                Google Agentic AI Hackathon — 1st Place, 57,000+ global entries
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                Serial founders with two prior enterprise SaaS exits. Bootstrapped to production
-                revenue without outside capital.
-              </p>
-            </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {LEADERSHIP_ACHIEVEMENTS.map((achievement) => (
+              <div
+                key={achievement}
+                className="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-800 md:p-6"
+              >
+                <Trophy
+                  className="mt-0.5 shrink-0 text-primary dark:text-accent"
+                  size={28}
+                  aria-hidden="true"
+                />
+                <p className="font-heading text-sm font-bold text-secondary md:text-base">
+                  {achievement}
+                </p>
+              </div>
+            ))}
           </div>
+          <p className="mt-6 text-center text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+            Serial founders with two prior enterprise SaaS exits. Bootstrapped to production
+            revenue without outside capital.
+          </p>
         </ScrollReveal>
       </div>
     </section>

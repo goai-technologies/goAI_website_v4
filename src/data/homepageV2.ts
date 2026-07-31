@@ -2,7 +2,7 @@ export const HERO_V2 = {
   badge: "Enterprise Human + AI Orchestration Platform",
   headline: ["Your teams are using AI.", "No one can prove it's working."],
   subheadline:
-    "goAI is the operating layer that runs AI-native work with full human governance — so engineering leaders can finally deliver faster, measure ROI, and stay in control.",
+    "goAI is the operating layer that runs AI-native work with full human governance — so enterprise leaders can finally deliver faster, measure ROI, and stay in control.",
   proofPoints: [
     "4–5× faster delivery",
     "100% human sign-off on every release",
@@ -13,7 +13,7 @@ export const HERO_V2 = {
 } as const;
 
 export const ORCHESTRATION_FLOW = [
-  { id: "engineer", label: "Engineer", icon: "user" },
+  { id: "engineer", label: "USER", icon: "user" },
   { id: "apdm", label: "APDM", icon: "settings" },
   { id: "agents", label: "50+ Agents", icon: "bot" },
   { id: "graph", label: "Execution Graph", icon: "network" },
@@ -179,7 +179,9 @@ export const INTEGRATIONS = [
   "ServiceNow",
   "Copilot",
   "Cursor",
-  "OpenAI · Claude · Gemini",
+  "OpenAI",
+  "Claude",
+  "Gemini",
 ] as const;
 
 export const VALUE_OUTCOMES = [

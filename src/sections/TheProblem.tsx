@@ -1,10 +1,10 @@
 import {
-  Clock,
   Layers,
   MessageSquare,
+  Scale,
   Settings,
+  Target,
   TrendingUp,
-  Users,
 } from "lucide-react";
 import { PROBLEM_TOPICS } from "../data/content";
 import { VerticalRevealPanel } from "../components/interaction/VerticalRevealPanel";
@@ -12,12 +12,12 @@ import { ScrollReveal } from "../components/ScrollReveal";
 import { useCardReveal } from "../hooks/useCardReveal";
 
 const iconMap = {
-  users: Users,
-  clock: Clock,
+  scale: Scale,
   settings: Settings,
   layers: Layers,
   "trending-up": TrendingUp,
   "message-square": MessageSquare,
+  target: Target,
 } as const;
 
 export function TheProblem() {
@@ -43,7 +43,7 @@ export function TheProblem() {
             Industry challenges holding delivery back
           </h2>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-gray-300">
-            Most companies are asking: &ldquo;Can AI replace developers?&rdquo;
+            Most companies are asking: &ldquo;Can AI replace people?&rdquo;
             <br />
             <span className="font-semibold text-white">
               goAI asks: &ldquo;How can AI make teams extraordinary?&rdquo;

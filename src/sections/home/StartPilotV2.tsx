@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { ChevronRight } from "lucide-react";
-import { BRAND } from "../../data/content";
 import { PILOT_ROLES, PILOT_STEPS, PILOT_TEAM_SIZES } from "../../data/homepageV2";
 import { ScrollReveal } from "../../components/ScrollReveal";
 
@@ -30,7 +29,7 @@ export function StartPilotV2() {
   };
 
   return (
-    <section id="pilot" className="section-padding">
+    <section id="pilot" className="section-padding scroll-mt-28">
       <div className="mx-auto max-w-6xl">
         <ScrollReveal>
           <p className="text-center text-sm font-semibold tracking-widest text-primary uppercase">
@@ -106,7 +105,7 @@ export function StartPilotV2() {
               ) : (
                 <>
                   <h4 className="font-heading text-lg font-bold text-secondary dark:text-gray-100">
-                    Request a Pilot Sprint
+                    Request free pilot
                   </h4>
                   <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
                     We&apos;ll reach out within one business day to schedule a 30-minute scoping
@@ -192,25 +191,9 @@ export function StartPilotV2() {
                       type="submit"
                       className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 font-semibold text-white transition hover:bg-primary/90"
                     >
-                      Request Pilot Sprint
+                      Request free pilot
                       <ChevronRight size={18} />
                     </button>
-                    <p className="text-center text-xs text-gray-500 dark:text-gray-400">
-                      Or email us directly:{" "}
-                      <a
-                        href={`mailto:${PILOT_EMAIL}`}
-                        className="font-semibold text-primary hover:text-accent"
-                      >
-                        {PILOT_EMAIL}
-                      </a>
-                      {" · "}
-                      <a
-                        href={`mailto:${BRAND.enterpriseEmail}`}
-                        className="font-semibold text-primary hover:text-accent"
-                      >
-                        {BRAND.enterpriseEmail}
-                      </a>
-                    </p>
                   </form>
                 </>
               )}

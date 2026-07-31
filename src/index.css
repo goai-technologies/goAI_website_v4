@@ -159,6 +159,10 @@ footer h3.font-heading {
   animation-play-state: paused;
 }
 
+.integrations-marquee-track {
+  animation: marquee 36s linear infinite;
+}
+
 .animate-orchestration-pulse {
   animation: orchestration-pulse 1.5s ease-in-out infinite;
 }
@@ -170,7 +174,8 @@ footer h3.font-heading {
 @media (prefers-reduced-motion: reduce) {
   .animate-orchestration-pulse,
   .animate-orchestration-flow,
-  .animate-marquee {
+  .animate-marquee,
+  .integrations-marquee-track {
     animation: none;
   }
 

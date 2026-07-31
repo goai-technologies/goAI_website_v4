@@ -60,7 +60,7 @@ export function OrchestrationFlow() {
       <div
         className="flex flex-wrap items-center justify-center gap-y-4 sm:flex-nowrap"
         role="img"
-        aria-label="Orchestration flow: Engineer → APDM → 50+ Agents → Execution Graph → AI Value Report"
+        aria-label="Orchestration flow: USER → APDM → 50+ Agents → Execution Graph → AI Value Report"
       >
         {ORCHESTRATION_FLOW.map((node, i) => {
           const Icon = iconMap[node.icon];

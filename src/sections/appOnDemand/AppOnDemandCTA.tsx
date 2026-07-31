@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { homeSectionHref } from "../../lib/navigation";
 import { ScrollReveal } from "../../components/ScrollReveal";
 
 export function AppOnDemandCTA() {
@@ -12,7 +13,7 @@ export function AppOnDemandCTA() {
             Bring the request. Bring the code. goAI helps take it from backlog to release.
           </p>
           <Link
-            to="/#contact"
+            to={homeSectionHref("pilot")}
             className="mt-8 inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-4 text-base font-semibold text-white transition hover:bg-primary/90"
           >
             Start a Request

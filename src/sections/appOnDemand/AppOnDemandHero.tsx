@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ChevronRight, Smartphone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { APP_ON_DEMAND_HERO_PIPELINE } from "../../data/appOnDemand";
+import { homeSectionHref } from "../../lib/navigation";
 import { ScrollReveal } from "../../components/ScrollReveal";
 
 export function AppOnDemandHero() {
@@ -22,7 +23,7 @@ export function AppOnDemandHero() {
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                to="/#contact"
+                to={homeSectionHref("pilot")}
                 className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-primary/90"
               >
                 Start a Request

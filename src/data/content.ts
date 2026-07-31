@@ -15,7 +15,6 @@ export const NAV_MAIN_ITEMS = [
   { id: "platform", label: "Platform" },
   { id: "how-it-works", label: "How It Works" },
   { id: "enterprise", label: "Enterprise" },
-  { id: "value", label: "Value" },
 ] as const;
 
 export const NAV_COMPANY_ITEMS = [
@@ -43,7 +42,6 @@ export const HOME_SECTION_IDS = [
   "how-it-works",
   "apdm-industries",
   "enterprise",
-  "value",
   "testimonials",
   "blogs",
   "pilot",
@@ -94,10 +92,10 @@ export const TRADITIONAL_FLOW = [
 
 export const PROBLEM_TOPICS = [
   {
-    title: "Large Teams",
+    title: "Slower Decision Making",
     description:
-      "Large delivery teams create communication overhead, slower decision-making, and increased coordination effort.",
-    icon: "users",
+      "Too many approval layers and handoffs delay decisions. By the time teams get clarity, priorities may already have changed.",
+    icon: "scale",
   },
   {
     title: "Knowledge Silos",
@@ -118,10 +116,10 @@ export const PROBLEM_TOPICS = [
     icon: "message-square",
   },
   {
-    title: "Slow Delivery",
+    title: "Misaligned Priorities",
     description:
-      "Traditional workflows introduce bottlenecks that extend release cycles.",
-    icon: "clock",
+      "Business, product, and engineering often work toward different goals, causing rework, unclear ownership, and effort spent on low-value tasks.",
+    icon: "target",
   },
   {
     title: "High Costs",
@@ -144,7 +142,6 @@ export const FOOTER_SITEMAP_GROUPS = [
       { id: "platform", label: "Platform" },
       { id: "how-it-works", label: "How It Works" },
       { id: "enterprise", label: "Enterprise" },
-      { id: "value", label: "Value" },
     ],
   },
   {

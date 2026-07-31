@@ -14,12 +14,12 @@ import {
   APDM_PILLS,
   ENTERPRISE_FEATURES,
   HOW_IT_WORKS_STEPS,
-  INTEGRATIONS,
   PRPILOT_DASHBOARD,
   STACK_NOTE,
 } from "../../data/homepageV2";
 import { ScrollReveal } from "../../components/ScrollReveal";
 import { HorizontalRevealPanel } from "../../components/interaction/HorizontalRevealPanel";
+import { IntegrationsCarousel } from "./IntegrationsCarousel";
 import { useCardReveal } from "../../hooks/useCardReveal";
 
 const stepIcons = {
@@ -73,8 +73,9 @@ export function PlatformV2() {
             One operating layer.
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-            APDM defines the rules of work. PRPilot executes them. Together they give you the
-            first governed Human + AI delivery system built for enterprise scale.
+            AI Pod Delivery Model (APDM) defines the rules of work. PRPilot executes them.
+            Together they give you the first governed Human + AI delivery system built for
+            enterprise scale.
           </p>
         </ScrollReveal>
 
@@ -90,7 +91,7 @@ export function PlatformV2() {
                 for every task
               </h3>
               <p className="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                Before any code is written, APDM decides four things — and logs every decision
+                Before any task is done, APDM decides four things — and logs every decision
                 so you have a full audit trail.
               </p>
               <div className="mt-6 grid gap-1 sm:grid-cols-2">
@@ -124,7 +125,7 @@ export function PlatformV2() {
                 actually run work
               </h3>
               <p className="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                Live orchestration across your full SDLC — from ticket intake through PR merge —
+                Live orchestration across your full workflow — from ticket intake through PR merge —
                 with a real-time dashboard your team can act on.
               </p>
 
@@ -221,14 +222,9 @@ export function HowItWorksV2() {
               const Icon = stepIcons[step.icon];
               return (
                 <div
-                  key={step.num}
+                  key={step.title}
                   className={`border-t-[3px] bg-white p-7 transition hover:bg-gray-50 dark:bg-gray-800 dark:hover:bg-gray-700/40 ${stepTopBorder[step.accent]}`}
                 >
-                  <div
-                    className={`mb-5 flex h-8 w-8 items-center justify-center rounded-full border text-xs font-bold ${accentText[step.accent]} border-gray-200 dark:border-gray-600`}
-                  >
-                    {step.num}
-                  </div>
                   <Icon className={`mb-4 ${accentText[step.accent]}`} size={24} aria-hidden="true" />
                   <h3 className="font-heading text-lg font-bold text-secondary dark:text-gray-100">
                     {step.title}
@@ -296,7 +292,7 @@ export function EnterpriseReadyV2() {
         </ScrollReveal>
 
         <ScrollReveal delay={0.1}>
-          <div className="mt-12 grid gap-1 overflow-hidden rounded-2xl sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid auto-rows-fr gap-1 overflow-hidden rounded-2xl sm:grid-cols-2 lg:grid-cols-3">
             {ENTERPRISE_FEATURES.map((feature, i) => {
               const Icon = enterpriseIcons[feature.icon];
               const isOpen = expanded === i;
@@ -304,7 +300,7 @@ export function EnterpriseReadyV2() {
               return (
                 <div
                   key={feature.title}
-                  className="h-full bg-white dark:bg-gray-800"
+                  className="h-full border border-gray-200 bg-white dark:border-gray-700/80 dark:bg-gray-800"
                   onMouseEnter={() => handleMouseEnter(i)}
                   onMouseLeave={() => handleMouseLeave(i)}
                 >
@@ -317,22 +313,23 @@ export function EnterpriseReadyV2() {
                     onKeyDown={(e) => handleKeyDown(e, i)}
                     onFocus={() => handleFocus(i)}
                     onBlur={(e) => handleBlur(i, e)}
-                    className="flex h-full w-full flex-col items-start p-8 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
+                    className="flex h-full min-h-[220px] w-full flex-col items-start p-8 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
                   >
                     <Icon
-                      className="mb-4 shrink-0 text-primary dark:text-accent"
+                      className="mb-5 shrink-0 text-primary dark:text-accent"
                       size={24}
                       aria-hidden="true"
                     />
-                    <div id={`enterprise-panel-${i}`} className="w-full">
+                    <div id={`enterprise-panel-${i}`} className="w-full flex-1">
                       <HorizontalRevealPanel
                         isOpen={isOpen}
                         reducedMotion={reducedMotion}
                         heading={feature.title}
                         description={feature.body}
-                        headingClassName="font-heading text-lg font-bold text-secondary dark:text-gray-100"
+                        verticalAlign="center"
+                        headingClassName="font-heading text-2xl font-bold leading-snug text-secondary md:text-[26px] md:leading-snug dark:text-gray-100"
                         descriptionClassName="text-sm leading-relaxed text-gray-600 dark:text-gray-300"
-                        viewportClassName="min-h-[7.5rem]"
+                        viewportClassName="min-h-[9.5rem]"
                       />
                     </div>
                   </button>
@@ -344,19 +341,10 @@ export function EnterpriseReadyV2() {
 
         <ScrollReveal delay={0.2}>
           <div className="mt-8 flex flex-wrap items-center gap-6 rounded-2xl border border-gray-200 bg-white p-8 dark:border-gray-700 dark:bg-gray-800">
-            <p className="text-xs font-bold tracking-widest text-gray-500 uppercase dark:text-gray-400">
+            <p className="shrink-0 text-xs font-bold tracking-widest text-gray-500 uppercase dark:text-gray-400">
               Integrates with
             </p>
-            <div className="flex flex-wrap gap-2">
-              {INTEGRATIONS.map((name) => (
-                <span
-                  key={name}
-                  className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-sm text-gray-600 transition hover:border-primary/40 hover:text-primary dark:border-gray-600 dark:bg-gray-900/50 dark:text-gray-300 dark:hover:border-accent/40 dark:hover:text-accent"
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
+            <IntegrationsCarousel />
           </div>
         </ScrollReveal>
       </div>
