@@ -25,7 +25,7 @@ npm run build
 npm run preview
 ```
 
-Deploy to **Vercel** — `vercel.json` is included for SPA routing.
+Deploy — `public/_redirects` is included for SPA routing.
 
 ## Sections (PRD Journey)
 
