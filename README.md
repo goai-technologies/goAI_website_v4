@@ -25,7 +25,7 @@ npm run build
 npm run preview
 ```
 
-Deploy to **Vercel** — `vercel.json` is included for SPA routing.
+Deploy the `dist` folder to any static host. `public/_redirects` is included for SPA routing on Netlify and similar platforms.
 
 ## Sections (PRD Journey)
 

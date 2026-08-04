@@ -1,4 +1,5 @@
-export const PILOT_FORM_ENDPOINT = "/api/submit-pilot";
+export const PILOT_FORM_ENDPOINT =
+  import.meta.env.VITE_PILOT_API_URL ?? "/api/pilot-request";
 
 export type PilotFormFields = {
   firstName: string;
