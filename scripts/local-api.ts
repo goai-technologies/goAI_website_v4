@@ -7,7 +7,7 @@ import express from "express";
 import { storeAndNotify, type SubmissionPayload } from "../api/_lib/notify.ts";
 
 const app = express();
-const port = Number(process.env["API_PORT"] ?? 3001);
+const port = Number(process.env["API_PORT"] ?? 3010);
 
 app.use(cors());
 app.use(express.json());
