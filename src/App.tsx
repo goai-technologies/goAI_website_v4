@@ -28,7 +28,12 @@ function AppRoutes() {
 }
 
 export default function App() {
-  const [appReady, setAppReady] = useState(false);
+  const skipLoading =
+    typeof window !== "undefined" &&
+    (new URLSearchParams(window.location.search).has("e2e") ||
+      import.meta.env.VITE_E2E === "true");
+
+  const [appReady, setAppReady] = useState(skipLoading);
   const handleLoadingComplete = useCallback(() => setAppReady(true), []);
 
   return (

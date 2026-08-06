@@ -18,6 +18,12 @@ type SubmitResponse = {
   success?: boolean;
   message?: string;
   error?: string;
+  mocked?: boolean;
+  emailSent?: boolean;
+  supabaseEntryAdded?: boolean;
+  emailStatus?: string;
+  supabaseStatus?: string;
+  submissionId?: string;
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -58,7 +64,7 @@ export function validatePilotForm(fields: PilotFormFields): PilotFieldErrors {
   return errors;
 }
 
-export async function submitPilotRequest(fields: PilotFormFields): Promise<void> {
+export async function submitPilotRequest(fields: PilotFormFields): Promise<SubmitResponse> {
   const response = await fetch(PILOT_FORM_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -74,4 +80,11 @@ export async function submitPilotRequest(fields: PilotFormFields): Promise<void>
         "We couldn't send your request. Please try again.",
     );
   }
+
+  // Email is required for a successful pilot request; Supabase may be pending keys.
+  if (!payload.emailSent) {
+    throw new Error(payload.emailStatus ?? "Email not sent");
+  }
+
+  return payload;
 }

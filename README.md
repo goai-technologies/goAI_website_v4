@@ -13,10 +13,14 @@ Modern, story-driven marketing website for goAI Solutions — built from the [PR
 
 ```bash
 npm install
-npm run dev
+npm run dev:all
 ```
 
-Open [http://localhost:5173](http://localhost:5173)
+Open [http://localhost:5280](http://localhost:5280) (API on port `3010`).
+
+`npm run dev:all` uses **mock** mode (`mocked: true` — no DB/email).
+
+For real Supabase + Gmail submissions, see **[docs/PILOT_FORM_SETUP.md](./docs/PILOT_FORM_SETUP.md)** and run `npm run dev:all:live` after creating `.env`.
 
 ## Build & Deploy
 
