@@ -1,8 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/goai-logo.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("goai-theme");
+          var theme = stored === "light" ? "light" : "dark";
+          document.documentElement.classList.remove("light", "dark");
+          document.documentElement.classList.add(theme);
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>    <link rel="icon" type="image/svg+xml" href="/goai-logo.svg" />
     <link rel="apple-touch-icon" href="/goai-logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
