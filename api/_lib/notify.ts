@@ -18,9 +18,27 @@ export type SubmissionPayload = {
   interest?: string;
 };
 
-export type NotifyResult =
-  | { ok: true; mocked?: boolean }
-  | { ok: false; status: number; error: string };
+export type NotifySuccess = {
+  ok: true;
+  mocked: boolean;
+  emailSent: boolean;
+  supabaseEntryAdded: boolean;
+  emailStatus: string;
+  supabaseStatus: string;
+  submissionId?: string;
+};
+
+export type NotifyFailure = {
+  ok: false;
+  status: number;
+  error: string;
+  emailSent: boolean;
+  supabaseEntryAdded: boolean;
+  emailStatus: string;
+  supabaseStatus: string;
+};
+
+export type NotifyResult = NotifySuccess | NotifyFailure;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -69,7 +87,7 @@ function isMockMode(): boolean {
   return process.env["CONTACT_MOCK"] === "true" || process.env["CONTACT_MOCK"] === "1";
 }
 
-async function insertSubmission(payload: SubmissionPayload): Promise<void> {
+async function insertSubmission(payload: SubmissionPayload): Promise<string | undefined> {
   const url = process.env["SUPABASE_URL"] ?? "";
   const key = process.env["SUPABASE_SERVICE_ROLE_KEY"] ?? "";
 
@@ -81,23 +99,29 @@ async function insertSubmission(payload: SubmissionPayload): Promise<void> {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const { error } = await supabase.from("contact_submissions").insert({
-    form_type: payload.formType,
-    first_name: payload.firstName.trim(),
-    last_name: payload.lastName.trim(),
-    email: payload.email.trim(),
-    company: payload.company?.trim() || null,
-    message: payload.message.trim(),
-    role: payload.role?.trim() || null,
-    team_size: payload.teamSize?.trim() || null,
-    website: payload.website?.trim() || null,
-    phone: payload.phone?.trim() || null,
-    source: payload.source?.trim() || null,
-  });
+  const { data, error } = await supabase
+    .from("contact_submissions")
+    .insert({
+      form_type: payload.formType,
+      first_name: payload.firstName.trim(),
+      last_name: payload.lastName.trim(),
+      email: payload.email.trim(),
+      company: payload.company?.trim() || null,
+      message: payload.message.trim(),
+      role: payload.role?.trim() || null,
+      team_size: payload.teamSize?.trim() || null,
+      website: payload.website?.trim() || null,
+      phone: payload.phone?.trim() || null,
+      source: payload.source?.trim() || null,
+    })
+    .select("id")
+    .single();
 
   if (error) {
     throw new Error(error.message || "Failed to store submission.");
   }
+
+  return data?.id as string | undefined;
 }
 
 async function sendEmail(payload: SubmissionPayload): Promise<void> {
@@ -159,7 +183,15 @@ async function sendEmail(payload: SubmissionPayload): Promise<void> {
 export async function storeAndNotify(payload: SubmissionPayload): Promise<NotifyResult> {
   const validationError = validateSubmission(payload);
   if (validationError) {
-    return { ok: false, status: 400, error: validationError };
+    return {
+      ok: false,
+      status: 400,
+      error: validationError,
+      emailSent: false,
+      supabaseEntryAdded: false,
+      emailStatus: "Email not sent",
+      supabaseStatus: "Supabase entry not added",
+    };
   }
 
   if (isMockMode()) {
@@ -167,16 +199,66 @@ export async function storeAndNotify(payload: SubmissionPayload): Promise<Notify
       formType: payload.formType,
       email: payload.email.trim(),
     });
-    return { ok: true, mocked: true };
+    return {
+      ok: true,
+      mocked: true,
+      emailSent: false,
+      supabaseEntryAdded: false,
+      emailStatus: "Email skipped (mock mode)",
+      supabaseStatus: "Supabase entry skipped (mock mode)",
+    };
+  }
+
+  let supabaseEntryAdded = false;
+  let emailSent = false;
+  let submissionId: string | undefined;
+  let supabaseStatus = "Supabase entry not added";
+  let emailStatus = "Email not sent";
+
+  try {
+    submissionId = await insertSubmission(payload);
+    supabaseEntryAdded = true;
+    supabaseStatus = "Supabase entry added";
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to store submission.";
+    console.error("[contact] supabase insert failed", message);
+    return {
+      ok: false,
+      status: 500,
+      error: message,
+      emailSent: false,
+      supabaseEntryAdded: false,
+      emailStatus,
+      supabaseStatus: `Supabase entry failed: ${message}`,
+    };
   }
 
   try {
-    await insertSubmission(payload);
     await sendEmail(payload);
-    return { ok: true };
+    emailSent = true;
+    emailStatus = "Email sent";
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Failed to process submission.";
-    console.error("[contact] storeAndNotify failed", message);
-    return { ok: false, status: 500, error: message };
+    const message = err instanceof Error ? err.message : "Failed to send email.";
+    console.error("[contact] email send failed", message);
+    return {
+      ok: false,
+      status: 500,
+      error: message,
+      emailSent: false,
+      supabaseEntryAdded: true,
+      emailStatus: `Email failed: ${message}`,
+      supabaseStatus,
+      // submission already stored
+    };
   }
+
+  return {
+    ok: true,
+    mocked: false,
+    emailSent,
+    supabaseEntryAdded,
+    emailStatus,
+    supabaseStatus,
+    submissionId,
+  };
 }

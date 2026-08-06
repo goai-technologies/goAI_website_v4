@@ -7,6 +7,31 @@ function setCors(res: VercelResponse) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 }
 
+function toClientBody(result: Awaited<ReturnType<typeof storeAndNotify>>) {
+  if (!result.ok) {
+    return {
+      success: false,
+      error: result.error,
+      message: result.error,
+      emailSent: result.emailSent,
+      supabaseEntryAdded: result.supabaseEntryAdded,
+      emailStatus: result.emailStatus,
+      supabaseStatus: result.supabaseStatus,
+    };
+  }
+
+  return {
+    success: true,
+    message: "Pilot request sent successfully.",
+    mocked: result.mocked,
+    emailSent: result.emailSent,
+    supabaseEntryAdded: result.supabaseEntryAdded,
+    emailStatus: result.emailStatus,
+    supabaseStatus: result.supabaseStatus,
+    submissionId: result.submissionId,
+  };
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   setCors(res);
 
@@ -34,13 +59,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   });
 
   if (!result.ok) {
-    res.status(result.status).json({ success: false, error: result.error });
+    res.status(result.status).json(toClientBody(result));
     return;
   }
 
-  res.status(200).json({
-    success: true,
-    message: "Pilot request sent successfully.",
-    mocked: result.mocked ?? false,
-  });
+  res.status(200).json(toClientBody(result));
 }

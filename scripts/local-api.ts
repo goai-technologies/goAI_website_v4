@@ -18,6 +18,31 @@ app.options("/api/pilot-request", (_req, res) => {
   res.status(200).end();
 });
 
+function toClientBody(result: Awaited<ReturnType<typeof storeAndNotify>>) {
+  if (!result.ok) {
+    return {
+      success: false,
+      error: result.error,
+      message: result.error,
+      emailSent: result.emailSent,
+      supabaseEntryAdded: result.supabaseEntryAdded,
+      emailStatus: result.emailStatus,
+      supabaseStatus: result.supabaseStatus,
+    };
+  }
+
+  return {
+    success: true,
+    message: "Pilot request sent successfully.",
+    mocked: result.mocked,
+    emailSent: result.emailSent,
+    supabaseEntryAdded: result.supabaseEntryAdded,
+    emailStatus: result.emailStatus,
+    supabaseStatus: result.supabaseStatus,
+    submissionId: result.submissionId,
+  };
+}
+
 app.post("/api/pilot-request", async (req, res) => {
   const body = req.body ?? {};
   const payload: SubmissionPayload = {
@@ -34,20 +59,25 @@ app.post("/api/pilot-request", async (req, res) => {
 
   const result = await storeAndNotify(payload);
   if (!result.ok) {
-    res.status(result.status).json({ success: false, error: result.error });
+    res.status(result.status).json(toClientBody(result));
     return;
   }
-  res.status(200).json({
-    success: true,
-    message: "Pilot request sent successfully.",
-    mocked: result.mocked ?? false,
-  });
+  res.status(200).json(toClientBody(result));
 });
 
 app.get("/api/healthz", (_req, res) => {
-  res.json({ status: "ok", mock: process.env["CONTACT_MOCK"] === "true" });
+  res.json({
+    status: "ok",
+    mock: process.env["CONTACT_MOCK"] === "true" || process.env["CONTACT_MOCK"] === "1",
+    emailConfigured: Boolean(process.env["EMAIL_USER"] && process.env["EMAIL_PASSWORD"]),
+    supabaseConfigured: Boolean(
+      process.env["SUPABASE_URL"] && process.env["SUPABASE_SERVICE_ROLE_KEY"],
+    ),
+  });
 });
 
 app.listen(port, "0.0.0.0", () => {
-  console.log(`Local API on http://127.0.0.1:${port} (CONTACT_MOCK=${process.env["CONTACT_MOCK"] ?? "false"})`);
+  console.log(
+    `Local API on http://127.0.0.1:${port} (CONTACT_MOCK=${process.env["CONTACT_MOCK"] ?? "false"}, email=${Boolean(process.env["EMAIL_USER"])}, supabase=${Boolean(process.env["SUPABASE_URL"])})`,
+  );
 });
