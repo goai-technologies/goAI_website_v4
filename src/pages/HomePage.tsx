@@ -16,7 +16,6 @@ import {
   PlatformV2,
 } from "../sections/home/PlatformSections";
 import { StartPilotV2 } from "../sections/home/StartPilotV2";
-import { Contact } from "../sections/Contact";
 import { TestimonialsV2 } from "../sections/home/TestimonialsV2";
 import { HOME_META } from "../lib/navigation";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -89,7 +88,6 @@ export function HomePage() {
         <TestimonialsV2 />
         <Blogs />
         <StartPilotV2 />
-        <Contact />
         <Founders />
         <OriginStory />
       </main>

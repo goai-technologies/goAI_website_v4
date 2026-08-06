@@ -32,7 +32,6 @@ export const NAV_ITEMS = [
   ...NAV_MAIN_ITEMS,
   ...NAV_COMPANY_ITEMS,
   { id: "pilot", label: "Start a Pilot" },
-  { id: "contact", label: "Contact" },
 ] as const;
 
 export const HOME_SECTION_IDS = [
@@ -46,7 +45,6 @@ export const HOME_SECTION_IDS = [
   "testimonials",
   "blogs",
   "pilot",
-  "contact",
   "founders",
   "origin",
 ] as const;

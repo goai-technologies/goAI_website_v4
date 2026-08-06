@@ -12,34 +12,8 @@ const port = Number(process.env["API_PORT"] ?? 3010);
 app.use(cors());
 app.use(express.json());
 
-app.options(["/api/contact", "/api/pilot-request"], (_req, res) => {
+app.options("/api/pilot-request", (_req, res) => {
   res.status(200).end();
-});
-
-app.post("/api/contact", async (req, res) => {
-  const body = req.body ?? {};
-  const payload: SubmissionPayload = {
-    formType: "contact",
-    firstName: String(body.firstName ?? ""),
-    lastName: String(body.lastName ?? ""),
-    email: String(body.email ?? ""),
-    company: String(body.company ?? ""),
-    message: String(body.message ?? ""),
-    phone: body.phone ? String(body.phone) : undefined,
-    source: body.source ? String(body.source) : undefined,
-    interest: body.interest ? String(body.interest) : undefined,
-  };
-
-  const result = await storeAndNotify(payload);
-  if (!result.ok) {
-    res.status(result.status).json({ success: false, error: result.error });
-    return;
-  }
-  res.status(200).json({
-    success: true,
-    message: "Message sent successfully.",
-    mocked: result.mocked ?? false,
-  });
 });
 
 app.post("/api/pilot-request", async (req, res) => {
