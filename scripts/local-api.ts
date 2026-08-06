@@ -1,7 +1,9 @@
 /**
  * Local stand-in for Vercel /api handlers so `npm run dev` can proxy form posts.
  * Set CONTACT_MOCK=true to skip real Supabase/Gmail (default in npm run dev:all).
+ * For real submissions: put secrets in `.env` and run `npm run dev:all:live`.
  */
+import "dotenv/config";
 import cors from "cors";
 import express from "express";
 import { storeAndNotify, type SubmissionPayload } from "../api/_lib/notify.ts";

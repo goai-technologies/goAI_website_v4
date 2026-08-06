@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "dev:api": "CONTACT_MOCK=true tsx scripts/local-api.ts",
+    "dev:api:live": "tsx scripts/local-api.ts",
     "dev:all": "CONTACT_MOCK=true concurrently -k \"npm:dev:api\" \"npm:dev\"",
+    "dev:all:live": "concurrently -k \"npm:dev:api:live\" \"npm:dev\"",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
@@ -31,6 +33,7 @@
     "@vitejs/plugin-react": "^6.0.3",
     "concurrently": "^9.2.1",
     "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
     "express": "^4.21.2",
     "oxlint": "^1.71.0",
     "tailwindcss": "^4.3.3",
