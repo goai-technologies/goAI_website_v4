@@ -1,19 +1,69 @@
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Mail, Send } from "lucide-react";
 import { BRAND } from "../data/content";
 import { LinkedInIcon, XIcon } from "../components/SocialIcons";
 import { ScrollReveal } from "../components/ScrollReveal";
+import {
+  submitContactRequest,
+  validateContactForm,
+  type ContactFieldErrors,
+  type ContactFormFields,
+} from "../lib/contactForm";
+
+const FIELD_CLASS =
+  "w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100";
+
+const ERROR_CLASS = "mt-1 text-xs text-red-600 dark:text-red-400";
+
+type FormStatus = "idle" | "submitting" | "success" | "error";
+
+const EMPTY: ContactFormFields = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  company: "",
+  message: "",
+};
 
 export function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [fields, setFields] = useState<ContactFormFields>(EMPTY);
+  const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [formError, setFormError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  const update =
+    (key: keyof ContactFormFields) =>
+    (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setFields((prev) => ({ ...prev, [key]: e.target.value }));
+    };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (status === "submitting") return;
+
+    const errors = validateContactForm(fields);
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setFormError(null);
+      return;
+    }
+
+    setFieldErrors({});
+    setFormError(null);
+    setStatus("submitting");
+
+    try {
+      await submitContactRequest(fields);
+      setStatus("success");
+      setFields(EMPTY);
+    } catch {
+      setStatus("error");
+      setFormError("We couldn't send your message. Please try again.");
+    }
   };
 
   return (
-    <section id="contact" className="section-padding">
+    <section id="contact" className="section-padding scroll-mt-28">
       <div className="mx-auto max-w-6xl">
         <ScrollReveal>
           <p className="text-center text-sm font-semibold tracking-widest text-primary uppercase">
@@ -94,8 +144,11 @@ export function Contact() {
           </ScrollReveal>
 
           <ScrollReveal delay={0.15}>
-            {submitted ? (
-              <div className="flex h-full items-center justify-center rounded-3xl border border-green-200 bg-green-50 p-12 text-center dark:border-green-800 dark:bg-green-900/20">
+            {status === "success" ? (
+              <div
+                data-testid="contact-success"
+                className="flex h-full items-center justify-center rounded-3xl border border-green-200 bg-green-50 p-12 text-center dark:border-green-800 dark:bg-green-900/20"
+              >
                 <div>
                   <p className="font-heading text-2xl font-bold text-green-800 dark:text-green-300">
                     Thank you!
@@ -109,65 +162,140 @@ export function Contact() {
             ) : (
               <form
                 onSubmit={handleSubmit}
+                data-testid="contact-form"
                 className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+                noValidate
               >
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <label
+                      htmlFor="contact-first-name"
+                      className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+                    >
                       First Name
                     </label>
                     <input
+                      id="contact-first-name"
+                      name="firstName"
                       required
                       type="text"
-                      className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+                      value={fields.firstName}
+                      onChange={update("firstName")}
+                      className={FIELD_CLASS}
+                      aria-describedby={
+                        fieldErrors.firstName ? "contact-first-name-error" : undefined
+                      }
                     />
+                    {fieldErrors.firstName && (
+                      <p id="contact-first-name-error" className={ERROR_CLASS}>
+                        {fieldErrors.firstName}
+                      </p>
+                    )}
                   </div>
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <label
+                      htmlFor="contact-last-name"
+                      className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+                    >
                       Last Name
                     </label>
                     <input
+                      id="contact-last-name"
+                      name="lastName"
                       required
                       type="text"
-                      className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+                      value={fields.lastName}
+                      onChange={update("lastName")}
+                      className={FIELD_CLASS}
+                      aria-describedby={
+                        fieldErrors.lastName ? "contact-last-name-error" : undefined
+                      }
                     />
+                    {fieldErrors.lastName && (
+                      <p id="contact-last-name-error" className={ERROR_CLASS}>
+                        {fieldErrors.lastName}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div className="mt-5">
-                  <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+                  >
                     Work Email
                   </label>
                   <input
+                    id="contact-email"
+                    name="email"
                     required
                     type="email"
-                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+                    value={fields.email}
+                    onChange={update("email")}
+                    className={FIELD_CLASS}
+                    aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
                   />
+                  {fieldErrors.email && (
+                    <p id="contact-email-error" className={ERROR_CLASS}>
+                      {fieldErrors.email}
+                    </p>
+                  )}
                 </div>
                 <div className="mt-5">
-                  <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label
+                    htmlFor="contact-company"
+                    className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+                  >
                     Company
                   </label>
                   <input
+                    id="contact-company"
+                    name="company"
                     type="text"
-                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+                    value={fields.company}
+                    onChange={update("company")}
+                    className={FIELD_CLASS}
                   />
                 </div>
                 <div className="mt-5">
-                  <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label
+                    htmlFor="contact-message"
+                    className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+                  >
                     Message
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     required
                     rows={4}
-                    className="w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+                    value={fields.message}
+                    onChange={update("message")}
+                    className={`${FIELD_CLASS} resize-none`}
+                    aria-describedby={
+                      fieldErrors.message ? "contact-message-error" : undefined
+                    }
                   />
+                  {fieldErrors.message && (
+                    <p id="contact-message-error" className={ERROR_CLASS}>
+                      {fieldErrors.message}
+                    </p>
+                  )}
                 </div>
+
+                {formError && (
+                  <p className="mt-4 text-sm text-red-600 dark:text-red-400" role="alert">
+                    {formError}
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 font-semibold text-white transition hover:bg-primary/90"
+                  disabled={status === "submitting"}
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 font-semibold text-white transition hover:bg-primary/90 disabled:opacity-60"
                 >
-                  Send Message
-                  <Send size={18} />
+                  {status === "submitting" ? "Sending..." : "Send Message"}
+                  {status !== "submitting" && <Send size={18} />}
                 </button>
               </form>
             )}

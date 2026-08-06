@@ -121,7 +121,10 @@ export function StartPilotV2() {
 
             <div className="rounded-2xl border border-gray-200 bg-white p-8 dark:border-gray-700 dark:bg-gray-800">
               {status === "success" ? (
-                <div className="flex h-full min-h-[320px] flex-col items-center justify-center text-center">
+                <div
+                  data-testid="pilot-success"
+                  className="flex h-full min-h-[320px] flex-col items-center justify-center text-center"
+                >
                   <p className="font-heading text-2xl font-bold text-secondary dark:text-gray-100">
                     Thank you. Your free pilot request has been sent successfully.
                   </p>
@@ -139,7 +142,12 @@ export function StartPilotV2() {
                     We&apos;ll reach out within one business day to schedule a 30-minute scoping
                     call.
                   </p>
-                  <form onSubmit={handleSubmit} className="mt-6 space-y-3" noValidate>
+                  <form
+                    onSubmit={handleSubmit}
+                    className="mt-6 space-y-3"
+                    noValidate
+                    data-testid="pilot-form"
+                  >
                     <div className="absolute -left-[9999px] opacity-0" aria-hidden="true">
                       <label htmlFor="pilot-website">Website</label>
                       <input
