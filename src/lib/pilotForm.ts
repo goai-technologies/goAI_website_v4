@@ -81,13 +81,9 @@ export async function submitPilotRequest(fields: PilotFormFields): Promise<Submi
     );
   }
 
-  if (!payload.emailSent || !payload.supabaseEntryAdded) {
-    throw new Error(
-      [
-        payload.emailStatus ?? "Email not confirmed",
-        payload.supabaseStatus ?? "Supabase entry not confirmed",
-      ].join(" · "),
-    );
+  // Email is required for a successful pilot request; Supabase may be pending keys.
+  if (!payload.emailSent) {
+    throw new Error(payload.emailStatus ?? "Email not sent");
   }
 
   return payload;

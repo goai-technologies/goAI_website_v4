@@ -222,15 +222,8 @@ export async function storeAndNotify(payload: SubmissionPayload): Promise<Notify
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to store submission.";
     console.error("[contact] supabase insert failed", message);
-    return {
-      ok: false,
-      status: 500,
-      error: message,
-      emailSent: false,
-      supabaseEntryAdded: false,
-      emailStatus,
-      supabaseStatus: `Supabase entry failed: ${message}`,
-    };
+    supabaseEntryAdded = false;
+    supabaseStatus = `Supabase entry failed: ${message}`;
   }
 
   try {
@@ -240,18 +233,23 @@ export async function storeAndNotify(payload: SubmissionPayload): Promise<Notify
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to send email.";
     console.error("[contact] email send failed", message);
+    emailSent = false;
+    emailStatus = `Email failed: ${message}`;
+  }
+
+  if (!emailSent && !supabaseEntryAdded) {
     return {
       ok: false,
       status: 500,
-      error: message,
-      emailSent: false,
-      supabaseEntryAdded: true,
-      emailStatus: `Email failed: ${message}`,
+      error: [supabaseStatus, emailStatus].join(" · "),
+      emailSent,
+      supabaseEntryAdded,
+      emailStatus,
       supabaseStatus,
-      // submission already stored
     };
   }
 
+  // Prefer succeeding when email went out; Supabase may be optional until keys are set.
   return {
     ok: true,
     mocked: false,
