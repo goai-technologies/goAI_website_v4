@@ -6,7 +6,7 @@
 import "dotenv/config";
 import cors from "cors";
 import express from "express";
-import { storeAndNotify, type SubmissionPayload } from "../api/_lib/notify.ts";
+import { storeAndNotify, type SubmissionPayload } from "../server/notify.ts";
 
 const app = express();
 const port = Number(process.env["API_PORT"] ?? 3010);

@@ -7,8 +7,8 @@ import { ThemeProvider } from "./context/ThemeContext";
 
 const initialTheme = (() => {
   const stored = localStorage.getItem("goai-theme");
-  if (stored === "dark") return "dark";
-  return "light";
+  if (stored === "light") return "light";
+  return "dark";
 })();
 
 document.documentElement.classList.add(initialTheme);
