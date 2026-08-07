@@ -273,7 +273,7 @@ export const FOUNDERS = [
     role: "CESO",
     biography:
       "Veteran technology leader with 25+ years of experience building and scaling enterprise software businesses. Passionate about helping organizations transform through AI-first engineering and execution.",
-    image: "/leadership/deepak-n-belavadi.webp",
+    image: "/leadership/deepak-n-belavadi.png",
     linkedin: "https://www.linkedin.com/in/deepaknbelavadi/",
   },
   {
@@ -281,7 +281,7 @@ export const FOUNDERS = [
     role: "CEO",
     biography:
       "Entrepreneur and business leader driving goAI's vision of AI-native software delivery, enabling enterprises to build, scale, and innovate faster.",
-    image: "/leadership/deepak-swamy.webp",
+    image: "/leadership/deepak-swamy.jpeg",
     linkedin: "https://www.linkedin.com/in/deepakisherenow/",
   },
   {
@@ -305,7 +305,7 @@ export const FOUNDERS = [
     role: "AVP, Software Delivery",
     biography:
       "Software delivery leader experienced in managing high-performing engineering teams and delivering complex enterprise programs with speed and quality.",
-    image: "/leadership/sree-harshavardhana.webp",
+    image: "/leadership/sree-harshavardhana.png",
     linkedin: "https://www.linkedin.com/in/sreeharshavardhana",
   },
 ] as const;
