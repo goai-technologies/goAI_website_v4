@@ -27,6 +27,33 @@ npm run preview
 
 Deploy — `public/_redirects` is included for SPA routing.
 
+## Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Homepage (light/dark, follows the theme toggle) |
+| `/app-on-demand` | App on Demand |
+| `/experience` | **"We Are goAI"** — full-site immersive redesign, dark-only |
+
+### `/experience` — the immersive redesign
+
+A candidate replacement for `/`, carrying every homepage section in a dark,
+editorial treatment built on the goAI logo colours (brand blue `#365f9a` →
+light blue `#7dc4f0`, with brand gold `#f7d107` as the single accent).
+
+- Palette lives in one place: [`src/lib/podTheme.ts`](src/lib/podTheme.ts)
+- Page shell: [`src/pages/PodExperiencePage.tsx`](src/pages/PodExperiencePage.tsx)
+- Sections: `src/sections/pod/` · shared parts: `src/components/pod/`
+- Copy comes from the same `src/data/` files as the current homepage, so there
+  is one source of truth for content.
+
+To promote it to the homepage, point the `/` route at it in
+[`src/App.tsx`](src/App.tsx):
+
+```tsx
+<Route path="/" element={<PodExperiencePage />} />
+```
+
 ## Sections (PRD Journey)
 
 1. Landing — hero workflow animation + CTAs

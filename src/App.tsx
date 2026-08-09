@@ -2,9 +2,10 @@ import { useCallback, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { LoadingScreen } from "./components/LoadingScreen";
-import { APP_ON_DEMAND_PATH } from "./lib/navigation";
+import { APP_ON_DEMAND_PATH, POD_EXPERIENCE_PATH } from "./lib/navigation";
 import { AppOnDemandPage } from "./pages/AppOnDemandPage";
 import { HomePage } from "./pages/HomePage";
+import { PodExperiencePage } from "./pages/PodExperiencePage";
 
 function AppRoutes() {
   const location = useLocation();
@@ -21,6 +22,7 @@ function AppRoutes() {
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
           <Route path={APP_ON_DEMAND_PATH} element={<AppOnDemandPage />} />
+          <Route path={POD_EXPERIENCE_PATH} element={<PodExperiencePage />} />
         </Routes>
       </motion.div>
     </AnimatePresence>
